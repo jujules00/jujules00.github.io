@@ -1,0 +1,1715 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Portfolio de Jules Minghi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio de Jules Minghi, étudiant en BUT Réseaux et Télécommunications, parcours Cybersécurité : un voyage dans une galaxie où chaque étoile est un projet, une compétence ou une étape du parcours.">
+<meta name="theme-color" content="#03050c">
+<link rel="canonical" href="https://jujules00.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Jules Minghi">
+<meta property="og:title" content="Jules Minghi · Portfolio réseaux et cybersécurité">
+<meta property="og:description" content="Étudiant en BUT R&amp;T, parcours Cybersécurité. Un voyage en 3D dans une galaxie où chaque étoile est un projet.">
+<meta property="og:url" content="https://jujules00.github.io/">
+<meta property="og:image" content="https://jujules00.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le nom Jules Minghi devant une galaxie spirale dont les étoiles sont les étapes du portfolio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2303050c'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='9' fill='none' stroke='%2386d3ff' stroke-width='2.4' transform='rotate(-24 32 32)'/%3E%3Cpath d='M32 13l4.2 14.8L51 32l-14.8 4.2L32 51l-4.2-14.8L13 32l14.8-4.2z' fill='%23ffc276'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Mise en page : canvas WebGL plein écran ; panneau de station en verre à droite (ordinateur)
+   ou en feuille basse (téléphone) ; rail des stations à gauche ; mode lecture = page classique. */
+:root {
+  color-scheme: dark;
+  --void: #03050c;
+  --ink: #e8eef8;
+  --dim: #95a1b8;
+  --faint: #5d6880;
+  --ice: #86d3ff;
+  --core: #ffc276;
+  --halpha: #ff86a8;
+  --glass: rgba(8, 13, 27, 0.66);
+  --glass-strong: rgba(6, 10, 21, 0.9);
+  --line: rgba(150, 185, 255, 0.15);
+  --line-strong: rgba(150, 185, 255, 0.34);
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-text: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --s-xs: 12px; --s-sm: 13.5px; --s-md: 15.5px; --s-lg: 18px; --s-xl: 23px; --s-2xl: 31px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --rail-w: 76px;
+  --panel-w: min(452px, 38vw);
+}
+html, body { height: 100%; }
+body {
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--f-text);
+  font-size: var(--s-md);
+  line-height: 1.6;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--void); }
+a { color: var(--ice); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; border-radius: 6px; }
+h2, h3 { text-wrap: balance; }
+
+/* ---------- Scène ---------- */
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; opacity: 0; transition: opacity 1.6s ease; }
+#scene.is-ready { opacity: 1; }
+#scene.is-dragging { cursor: grabbing; }
+#scene.is-pointing { cursor: pointer; }
+.vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(1, 2, 6, 0.75) 100%); }
+.flash { position: fixed; inset: 0; pointer-events: none; background: var(--void); opacity: 0; transition: opacity .35s ease; z-index: 30; }
+.flash.is-on { opacity: 1; }
+
+/* ---------- Barre du haut ---------- */
+.topbar {
+  position: fixed; z-index: 20; top: env(safe-area-inset-top, 0px); left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-block: 18px;
+  padding-left: max(22px, env(safe-area-inset-left, 0px));
+  padding-right: max(22px, env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); background: none; border: 0; cursor: pointer; padding: 0; }
+.brand__mark { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; font-family: var(--f-display); font-size: 11px; letter-spacing: .06em; background: radial-gradient(circle at 35% 30%, rgba(255, 194, 118, .35), transparent 60%); }
+.brand__name { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.brand__name b { color: var(--ink); font-weight: 500; }
+.topbar__actions { display: flex; gap: 8px; }
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .08em; text-transform: uppercase;
+  padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: rgba(6, 10, 21, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: var(--ink); text-decoration: none; transition: border-color .2s, background .2s;
+}
+.chip-btn:hover { border-color: var(--ice); background: rgba(20, 34, 60, .6); color: var(--ink); }
+.chip-btn svg { width: 14px; height: 14px; flex: none; }
+.only-mobile { display: none; }
+
+/* ---------- Rail des stations ---------- */
+.rail {
+  position: fixed; z-index: 15; top: 50%; transform: translateY(-50%);
+  left: max(18px, env(safe-area-inset-left, 0px));
+  display: flex; flex-direction: column; gap: 4px;
+}
+.rail__item {
+  display: flex; align-items: center; gap: 12px; padding: 6px 8px; border: 0; background: none; cursor: pointer;
+  font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .08em; color: var(--faint); text-align: left;
+}
+.rail__dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--faint); flex: none; transition: all .3s var(--ease); }
+.rail__label { opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; white-space: nowrap; text-transform: uppercase; }
+.rail:hover .rail__label, .rail__item:focus-visible .rail__label { opacity: 1; transform: none; }
+.rail__item:hover { color: var(--ink); }
+.rail__item:hover .rail__dot { border-color: var(--ink); }
+.rail__item[aria-current="step"] { color: var(--ink); }
+.rail__item[aria-current="step"] .rail__dot { background: var(--core); border-color: var(--core); box-shadow: 0 0 0 4px rgba(255, 194, 118, .16), 0 0 14px rgba(255, 194, 118, .7); }
+.rail__item[aria-current="step"] .rail__label { opacity: 1; transform: none; color: var(--core); }
+
+/* ---------- Panneaux ---------- */
+.panels { position: fixed; inset: 0; pointer-events: none; z-index: 12; }
+.panel {
+  position: absolute; top: 50%; right: max(28px, env(safe-area-inset-right, 0px));
+  width: var(--panel-w); max-height: calc(100% - 150px); overflow: auto; overscroll-behavior: contain;
+  padding: 28px 30px 0; border-radius: 16px; border: 1px solid var(--line);
+  background: var(--glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .04);
+  opacity: 0; visibility: hidden; transform: translate(26px, -50%);
+  transition: opacity .45s ease, transform .7s var(--ease), visibility 0s linear .7s;
+  pointer-events: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+}
+.panel.is-active { opacity: 1; visibility: visible; transform: translate(0, -50%); transition-delay: 0s; }
+.panel > * + * { margin-top: 14px; }
+.cmd { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--ice); letter-spacing: .02em; margin: 0; }
+.cmd__prompt { color: var(--core); margin-right: 6px; }
+.panel h2 { font-family: var(--f-display); font-weight: 400; font-size: var(--s-xl); line-height: 1.25; letter-spacing: -.005em; margin: 8px 0 0; }
+.panel h3 { font-family: var(--f-text); font-weight: 600; font-size: var(--s-lg); line-height: 1.3; margin: 0; }
+.panel p { margin: 0; color: var(--dim); max-width: 62ch; }
+.panel p strong, .panel li strong { color: var(--ink); font-weight: 600; }
+.lead { color: var(--ink) !important; font-size: var(--s-lg); line-height: 1.5; }
+.meta { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--faint); letter-spacing: .04em; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--line); }
+.facts dt { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--faint); text-transform: uppercase; letter-spacing: .08em; padding-top: 3px; }
+.facts dd { margin: 0; color: var(--ink); font-size: var(--s-sm); min-width: 0; }
+.bullets { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.bullets li { position: relative; padding-left: 18px; color: var(--dim); font-size: var(--s-sm); }
+.bullets li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--ice); box-shadow: 0 0 8px var(--ice); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 12px 0 0; list-style: none; }
+.tags li { font-family: var(--f-mono); font-size: 11.5px; color: var(--ink); padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: rgba(134, 211, 255, .05); }
+.status { display: inline-flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status--live { color: #8ff0c0; border-color: rgba(143, 240, 192, .4); }
+.status--wip { color: var(--core); border-color: rgba(255, 194, 118, .4); }
+.status--done { color: var(--ice); border-color: rgba(134, 211, 255, .4); }
+.status--off { color: var(--faint); }
+.note { font-size: var(--s-sm) !important; border-left: 2px solid var(--core); padding-left: 12px; }
+
+/* Pied de panneau : précédent / suivant */
+.panel__nav {
+  position: sticky; bottom: 0; margin: 22px -30px 0 !important; padding: 14px 30px calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: linear-gradient(to bottom, transparent, var(--glass-strong) 38%); border-top: 1px solid var(--line);
+}
+.navbtn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); background: rgba(10, 16, 32, .7); color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; transition: border-color .2s, color .2s; }
+.navbtn:hover { border-color: var(--ice); color: var(--ice); }
+.navbtn[disabled] { opacity: .35; cursor: default; }
+.navcount { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--faint); font-variant-numeric: tabular-nums; }
+
+/* ---------- Accueil ---------- */
+.panel--hero {
+  right: auto; left: calc(var(--rail-w) + max(28px, env(safe-area-inset-left, 0px)));
+  top: auto; bottom: 11%; transform: translate(0, 20px);
+  width: min(600px, 50vw); max-height: none; overflow: visible; padding: 0;
+  background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.panel--hero.is-active { transform: none; animation: rise 1.1s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.hero__eyebrow { font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .22em; text-transform: uppercase; color: var(--core); margin: 0; }
+.hero__name { font-family: var(--f-display); font-weight: 300; font-size: clamp(42px, 7.4vw, 104px); line-height: .95; letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 0; }
+.hero__name span { display: block; }
+.hero__name span + span { color: transparent; -webkit-text-stroke: 1px rgba(232, 238, 248, .75); }
+.hero__role { font-family: var(--f-mono); font-size: var(--s-sm); letter-spacing: .04em; color: var(--ice) !important; margin-top: 22px !important; }
+.hero__tag { font-size: var(--s-lg) !important; color: var(--ink) !important; max-width: 40ch !important; line-height: 1.5; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px !important; }
+.cta { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; padding: 13px 20px; border-radius: 999px; font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--core); background: linear-gradient(180deg, rgba(255, 194, 118, .22), rgba(255, 194, 118, .06)); color: var(--ink); transition: box-shadow .25s, transform .25s; }
+.cta:hover { box-shadow: 0 0 0 4px rgba(255, 194, 118, .12), 0 0 30px rgba(255, 194, 118, .35); transform: translateY(-1px); }
+.cta--ghost { border-color: var(--line-strong); background: rgba(6, 10, 21, .45); }
+.cta--ghost:hover { box-shadow: 0 0 0 4px rgba(134, 211, 255, .1); }
+.hero__hint { font-family: var(--f-mono); font-size: 11.5px; color: var(--faint) !important; letter-spacing: .06em; margin-top: 18px !important; }
+kbd { font-family: var(--f-mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--dim); }
+
+/* ---------- Parcours (traceroute) ---------- */
+.hops { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 0; }
+.hop { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 12px 0; border-top: 1px dashed var(--line); cursor: default; transition: background .2s; }
+.hop:first-child { border-top: 0; }
+.hop__n { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--faint); padding-top: 3px; text-align: right; font-variant-numeric: tabular-nums; }
+.hop__when { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--core); letter-spacing: .04em; }
+.hop__what { font-weight: 600; color: var(--ink); margin-top: 2px; }
+.hop__where { font-size: var(--s-sm); color: var(--dim); }
+.hop.is-hot .hop__n { color: var(--ice); }
+.hop--now .hop__when { color: var(--ice); }
+
+/* ---------- Compétences ---------- */
+.skills { display: grid; gap: 10px; margin-top: 16px; }
+.skill { border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; background: rgba(134, 211, 255, .03); transition: border-color .25s, background .25s; }
+.skill.is-hot { border-color: var(--line-strong); background: rgba(134, 211, 255, .07); }
+.skill__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.skill__name { font-family: var(--f-display); font-size: 13.5px; letter-spacing: .03em; color: var(--ink); }
+.skill__kind { font-family: var(--f-mono); font-size: 10.5px; color: var(--faint); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.skill--cyber .skill__kind { color: var(--halpha); }
+.skill p { font-size: var(--s-sm) !important; margin-top: 6px !important; }
+.toolbox { margin-top: 18px !important; padding-top: 16px; border-top: 1px solid var(--line); }
+.toolbox h3 { font-family: var(--f-mono) !important; font-size: var(--s-xs) !important; font-weight: 500 !important; color: var(--faint); text-transform: uppercase; letter-spacing: .12em; margin-top: 14px !important; }
+.toolbox h3:first-child { margin-top: 0 !important; }
+.certs { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.certs li { display: flex; justify-content: space-between; gap: 12px; font-size: var(--s-sm); color: var(--ink); border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.certs li span { font-family: var(--f-mono); font-size: 11px; color: var(--faint); white-space: nowrap; }
+
+/* ---------- Projets ---------- */
+.projlist { display: grid; gap: 6px; margin-top: 16px; }
+.projbtn { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 12px; text-align: left; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; background: rgba(255, 255, 255, .02); cursor: pointer; transition: border-color .2s, background .2s; }
+.projbtn:hover { border-color: var(--line); background: rgba(134, 211, 255, .05); }
+.projbtn[aria-selected="true"] { border-color: var(--line-strong); background: rgba(134, 211, 255, .08); }
+.projbtn__dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 10px currentColor; background: currentColor; }
+.projbtn__name { font-weight: 600; color: var(--ink); font-size: var(--s-sm); }
+.projbtn__ctx { font-family: var(--f-mono); font-size: 11px; color: var(--faint); white-space: nowrap; }
+.project { padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--line); }
+.project > * + * { margin-top: 10px; }
+.project__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.project h3 { font-family: var(--f-display) !important; font-weight: 400 !important; font-size: 19px !important; }
+
+/* ---------- Contact ---------- */
+.mailbox { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px !important; padding: 16px; border-radius: 12px; border: 1px solid var(--line-strong); background: rgba(134, 211, 255, .05); }
+.mailbox__addr { font-family: var(--f-mono); font-size: var(--s-md); color: var(--ink); user-select: all; overflow-wrap: anywhere; min-width: 0; flex: 1 1 220px; }
+.copybtn { border: 1px solid var(--core); background: rgba(255, 194, 118, .12); color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .06em; text-transform: uppercase; }
+.copybtn:hover { background: rgba(255, 194, 118, .22); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.linkchip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(6, 10, 21, .45); font-family: var(--f-mono); font-size: var(--s-xs); letter-spacing: .04em; color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s; }
+.linkchip:hover { border-color: var(--ice); color: var(--ice); }
+.linkchip svg { width: 15px; height: 15px; flex: none; }
+
+/* ---------- Étiquettes 3D ---------- */
+.labels { position: fixed; inset: 0; pointer-events: none; z-index: 11; overflow: hidden; }
+.lbl { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 7px; white-space: nowrap; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; color: var(--ink); text-shadow: 0 0 8px rgba(0, 0, 0, .9), 0 0 2px rgba(0, 0, 0, 1); opacity: 0; transition: opacity .35s; will-change: transform; }
+.lbl.is-on { opacity: .92; }
+.lbl--sub { color: #c4cee0; font-size: 10.5px; }
+.lbl--beacon { text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; color: var(--core); pointer-events: auto; cursor: pointer; padding: 4px 6px; border-radius: 6px; background: none; border: 0; }
+.lbl--beacon:hover { color: var(--ink); }
+.lbl--beacon:not(.is-on) { pointer-events: none; }
+[hidden] { display: none !important; }
+.lbl--beacon::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.lbl--hot { color: var(--core); }
+
+/* ---------- Divers ---------- */
+.hint { position: fixed; z-index: 14; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; color: var(--faint); transition: opacity .6s; pointer-events: none; white-space: nowrap; }
+.hint.is-gone { opacity: 0; }
+.toast { position: fixed; z-index: 40; left: 50%; top: calc(76px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -10px); padding: 9px 16px; border-radius: 999px; background: var(--glass-strong); border: 1px solid var(--core); font-family: var(--f-mono); font-size: var(--s-xs); opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.mapsheet { position: fixed; z-index: 35; inset: 0; background: rgba(2, 4, 10, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; flex-direction: column; justify-content: center; gap: 4px; padding-block: 80px 40px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+.mapsheet__item { display: flex; align-items: baseline; gap: 14px; border: 0; background: none; cursor: pointer; text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.mapsheet__item span:first-child { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--faint); width: 22px; font-variant-numeric: tabular-nums; }
+.mapsheet__item span:last-child { font-family: var(--f-display); font-size: 20px; font-weight: 300; }
+.mapsheet__item[aria-current="step"] span:last-child { color: var(--core); }
+.mapsheet__close { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: max(22px, env(safe-area-inset-right, 0px)); }
+.nogl { display: none; }
+/* Chargement : visible tant que la galaxie n'est pas prête (Three.js vient d'un CDN) */
+.loader { position: fixed; z-index: 13; left: 50%; top: 24%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); white-space: nowrap; pointer-events: none; transition: opacity .8s ease, visibility 0s linear .8s; }
+.loader::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--core); box-shadow: 0 0 14px var(--core); animation: blink 1.1s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; transform: scale(.6); } }
+body.is-loaded .loader { opacity: 0; visibility: hidden; }
+body.is-loaded .loader::before { animation: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Mode lecture ---------- */
+body.is-reading { overflow: auto; }
+.is-reading #scene { opacity: .22 !important; pointer-events: none; }
+.is-reading .labels, .is-reading .hint, .is-reading .rail { display: none; }
+.is-reading .topbar { background: rgba(3, 5, 12, .86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.is-reading .panels { position: relative; inset: auto; z-index: 12; pointer-events: auto; display: grid; gap: 22px; width: min(780px, 100%); margin: 0 auto; padding-block: 96px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.is-reading .panel { position: relative; inset: auto; top: auto; right: auto; left: auto; bottom: auto; width: auto; max-height: none; overflow: visible; opacity: 1; visibility: visible; transform: none; transition: none; padding-bottom: 28px; }
+.is-reading .panel--hero { padding: 24px 0 12px; animation: none; }
+.is-reading .panel__nav, .is-reading .hero__hint, .is-reading .hero__ctas, .is-reading [data-go="next"] { display: none; }
+.is-reading .project[hidden] { display: block !important; }
+.is-reading .projlist { display: none; }
+.is-reading .nogl.is-on { display: block; }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 760px) {
+  :root { --panel-w: auto; --rail-w: 0px; }
+  .rail { display: none; }
+  .only-mobile { display: inline-flex; }
+  .only-desktop { display: none !important; }
+  p.only-mobile { display: block; }
+  .brand__name { display: none; }
+  .topbar { padding-block: 14px; }
+  .panel {
+    top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 54%;
+    border-radius: 18px 18px 0 0; border-bottom: 0; padding: 22px max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px));
+    transform: translate(0, 30px);
+  }
+  .panel.is-active { transform: none; }
+  .panel__nav { margin: 18px calc(-1 * max(18px, env(safe-area-inset-left, 0px))) 0 !important; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+  .panel h2 { font-size: 20px; }
+  .panel--hero { left: 0; right: 0; bottom: 0; width: auto; padding: 0 max(18px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); background: linear-gradient(to top, rgba(3, 5, 12, .92) 30%, transparent); border-radius: 0; max-height: none; }
+  .hero__name { font-size: clamp(38px, 12vw, 64px); }
+  .hero__tag { font-size: var(--s-md) !important; }
+  .hint { display: none; }
+  .is-reading .panel { padding-left: 18px; padding-right: 18px; border-radius: 16px; border-bottom: 1px solid var(--line); }
+  .is-reading .panel--hero { padding-left: 0; padding-right: 0; background: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel, .rail__dot, .rail__label, .lbl, .cta { transition: none !important; }
+  .loader::before, .panel--hero.is-active { animation: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="labels" id="labels" aria-hidden="true"></div>
+<p class="loader" id="loader" aria-hidden="true">Chargement de la galaxie</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol></svg>
+
+<header class="topbar">
+  <button class="brand" type="button" data-goto="accueil" aria-label="Revenir à l'accueil">
+    <span class="brand__mark">JM</span>
+    <span class="brand__name"><b>Jules Minghi</b> · BUT R&amp;T Cyber</span>
+  </button>
+  <div class="topbar__actions">
+    <a class="chip-btn" href="https://github.com/jujules00" target="_blank" rel="noopener" aria-label="Mon GitHub (nouvel onglet)"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg><span class="only-desktop">GitHub</span></a>
+    <button class="chip-btn only-mobile" type="button" id="btn-map" aria-controls="mapsheet" aria-expanded="false">Carte</button>
+    <button class="chip-btn" type="button" id="btn-read" aria-pressed="false">Mode lecture</button>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="Stations du voyage"></nav>
+
+<main class="panels" id="panels">
+
+  <section class="panel panel--hero is-active" data-station="accueil" id="p-accueil" aria-labelledby="h-accueil">
+    <p class="hero__eyebrow">Portfolio · 2026</p>
+    <h1 class="hero__name" id="h-accueil"><span>Jules</span><span>Minghi</span></h1>
+    <p class="hero__role">Étudiant en BUT Réseaux &amp; Télécoms · parcours Cybersécurité · 3e année · Montbéliard</p>
+    <p class="hero__tag">Je monte des réseaux, je cherche leurs failles et je code les outils qui vont avec.</p>
+    <p class="nogl note" id="nogl">La vue 3D n'a pas pu démarrer sur cet appareil : tout le portfolio s'affiche ci-dessous, en mode lecture.</p>
+    <div class="hero__ctas">
+      <button class="cta" type="button" data-go="next">Lancer le voyage <span aria-hidden="true">→</span></button>
+      <button class="cta cta--ghost" type="button" data-read>Tout lire d'un coup</button>
+    </div>
+    <p class="hero__hint only-desktop">Molette ou <kbd>↓</kbd> pour avancer · glisser pour regarder autour · clic sur une étoile pour y aller</p>
+    <p class="hero__hint only-mobile">Glisser vers le haut pour avancer · toucher une étoile pour y aller · « Carte » pour sauter à une étape</p>
+  </section>
+
+  <section class="panel" data-station="profil" id="p-profil" aria-labelledby="h-profil">
+    <p class="cmd"><span class="cmd__prompt">$</span>whoami</p>
+    <h2 id="h-profil">Jules, étudiant en réseaux et cybersécurité</h2>
+    <p class="lead">Après un bac STI2D option SIN, j'ai choisi le BUT Réseaux &amp; Télécommunications à Montbéliard, puis le parcours Cybersécurité. Je suis aujourd'hui en 3e année.</p>
+    <p>Ce qui me plaît, c'est passer d'un côté à l'autre : configurer des routeurs Cisco et des VLAN, puis analyser les journaux d'un serveur compromis ou concevoir un challenge CTF. À côté des cours, je lance mes propres projets : une appli de budget et une boutique en ligne, gérée en micro-entreprise.</p>
+    <dl class="facts">
+      <dt>Base</dt><dd>Pays de Montbéliard (Doubs)</dd>
+      <dt>Langues</dt><dd>Anglais intermédiaire · espagnol élémentaire</dd>
+      <dt>J'aime</dt><dd>Pentesting, informatique, football</dd>
+      <dt>Qualités</dt><dd>À l'écoute, ponctuel, organisé, esprit d'équipe</dd>
+    </dl>
+  </section>
+
+  <section class="panel" data-station="parcours" id="p-parcours" aria-labelledby="h-parcours">
+    <p class="cmd"><span class="cmd__prompt">$</span>traceroute parcours</p>
+    <h2 id="h-parcours">Mon parcours, saut par saut</h2>
+    <ol class="hops" id="hops">
+      <li class="hop" data-hop="0"><span class="hop__n">1</span><div><div class="hop__when">Août 2022</div><div class="hop__what">Agent de vie quotidienne</div><div class="hop__where">Idéha, Montbéliard · job d'été, de nouveau en juillet 2024</div></div></li>
+      <li class="hop" data-hop="1"><span class="hop__n">2</span><div><div class="hop__when">Juin 2023</div><div class="hop__what">Bac STI2D, option SIN</div><div class="hop__where">Lycée Germaine Tillion, Montbéliard</div></div></li>
+      <li class="hop" data-hop="2"><span class="hop__n">3</span><div><div class="hop__when">Sept. 2023</div><div class="hop__what">BUT Réseaux &amp; Télécommunications</div><div class="hop__where">Montbéliard · parcours Cybersécurité</div></div></li>
+      <li class="hop" data-hop="3"><span class="hop__n">4</span><div><div class="hop__when">Oct. 2023</div><div class="hop__what">Manutentionnaire entrepôt (intérim)</div><div class="hop__where">SNCF, Belfort · de nouveau en avril 2024</div></div></li>
+      <li class="hop" data-hop="4"><span class="hop__n">5</span><div><div class="hop__when">Avr. 2026</div><div class="hop__what">Stage chez SEGULA Technologies</div><div class="hop__where">Sécurité des données d'un enregistreur embarqué</div></div></li>
+      <li class="hop" data-hop="5"><span class="hop__n">6</span><div><div class="hop__when">Oct. 2026</div><div class="hop__what">Création de BolidKit</div><div class="hop__where">Micro-entreprise · boutique en ligne ouverte le 31 octobre</div></div></li>
+      <li class="hop hop--now" data-hop="6"><span class="hop__n">7</span><div><div class="hop__when">Aujourd'hui</div><div class="hop__what">BUT 3, semestre 5</div><div class="hop__where">Réponse à incident, supervision, Wi-Fi, architectures sécurisées</div></div></li>
+    </ol>
+  </section>
+
+  <section class="panel" data-station="stage" id="p-stage" aria-labelledby="h-stage">
+    <p class="cmd"><span class="cmd__prompt">$</span>cat stage-segula.md</p>
+    <h2 id="h-stage">Stage chez SEGULA Technologies</h2>
+    <p class="meta">Avril – mai 2026 · stage de 2e année · mission de recherche et de documentation</p>
+    <p class="lead">Comment protéger les données d'un enregistreur embarqué dans un véhicule, jusqu'au serveur du client ?</p>
+    <p>Ma mission : étudier le matériel, repérer par où les données peuvent être exposées, puis proposer et documenter une transmission sécurisée.</p>
+    <ul class="bullets">
+      <li>Analyse de la documentation technique des enregistreurs <strong>Ipetronik</strong> et <strong>Dunasys</strong>.</li>
+      <li>Trois points faibles repérés : l'<strong>accès physique</strong> au boîtier, l'<strong>interception</strong> sur le réseau mobile et l'<strong>intrusion</strong> sur le serveur.</li>
+      <li>Parades proposées : chiffrement <strong>AES-256</strong>, tunnels <strong>VPN</strong>, <strong>TLS 1.3</strong> et certificats numériques.</li>
+    </ul>
+    <ul class="tags"><li>AES-256</li><li>TLS 1.3</li><li>VPN</li><li>Certificats</li><li>Analyse de risques</li></ul>
+  </section>
+
+  <section class="panel" data-station="competences" id="p-competences" aria-labelledby="h-competences">
+    <p class="cmd"><span class="cmd__prompt">$</span>show competences</p>
+    <h2 id="h-competences">Cinq compétences, une constellation</h2>
+    <p>Le BUT R&amp;T valide cinq compétences : trois communes à tous les parcours, deux propres à la cybersécurité. Chacune s'appuie sur des projets réels.</p>
+    <div class="skills" id="skills">
+      <article class="skill" data-skill="0"><div class="skill__head"><h3 class="skill__name">Administrer</h3><span class="skill__kind">Tronc commun</span></div><p>Les réseaux et l'Internet : plan d'adressage IP et VLAN, routage Cisco, cœur d'opérateur sous GNS3, supervision avec Nagios et SNMP.</p></article>
+      <article class="skill" data-skill="1"><div class="skill__head"><h3 class="skill__name">Connecter</h3><span class="skill__kind">Tronc commun</span></div><p>Les entreprises et les usagers : Wi-Fi d'entreprise, authentification 802.1X avec RADIUS, liaison de sites par tunnels MPLS, réseaux cellulaires.</p></article>
+      <article class="skill" data-skill="2"><div class="skill__head"><h3 class="skill__name">Programmer</h3><span class="skill__kind">Tronc commun</span></div><p>Des outils pour les R&amp;T : serveur UDP en Java et appli Android, portail Flask testé de bout en bout, générateur et solveur Python pour un CTF, scripts shell.</p></article>
+      <article class="skill skill--cyber" data-skill="3"><div class="skill__head"><h3 class="skill__name">Sécuriser</h3><span class="skill__kind">Parcours Cyber</span></div><p>Administrer un système d'information sécurisé : pare-feu Stormshield, sécurisation des services réseau, cloisonnement par profil, architectures sécurisées.</p></article>
+      <article class="skill skill--cyber" data-skill="4"><div class="skill__head"><h3 class="skill__name">Surveiller</h3><span class="skill__kind">Parcours Cyber</span></div><p>Surveiller un système d'information sécurisé : réponse à incident avec MITRE ATT&amp;CK et YARA, analyse de journaux Linux et Sysmon, attaques réseau en labo.</p></article>
+    </div>
+    <div class="toolbox">
+      <h3>Outils</h3>
+      <ul class="tags"><li>Cisco IOS</li><li>GNS3</li><li>Packet Tracer</li><li>VLAN</li><li>MPLS</li><li>DHCP · DNS</li><li>Active Directory</li><li>Windows Server</li><li>Linux</li><li>Kali Linux</li><li>FreeRADIUS</li><li>Stormshield</li><li>pfSense</li><li>Proxmox</li><li>ESXi</li><li>Nagios</li><li>Scapy</li><li>Netcat</li><li>YARA</li><li>Docker</li><li>nginx</li><li>Python</li><li>Flask</li><li>Java</li><li>Android</li><li>SQL</li><li>HTML · CSS · JS</li></ul>
+      <h3>Certifications</h3>
+      <ul class="certs"><li>CCNA : Présentation des réseaux <span>Cisco</span></li><li>Introduction to Cybersecurity <span>Cisco</span></li><li>Networking Essentials <span>Cisco</span></li><li>PIX <span>435 points</span></li></ul>
+    </div>
+  </section>
+
+  <section class="panel" data-station="ecole" id="p-ecole" aria-labelledby="h-ecole">
+    <p class="cmd"><span class="cmd__prompt">$</span>ls ~/projets/ecole</p>
+    <h2 id="h-ecole">Projets d'école : réseau et cybersécurité</h2>
+    <p>Chaque planète est un projet. Clique sur une planète ou dans la liste.</p>
+    <div class="projlist" role="tablist" aria-label="Projets d'école"></div>
+
+    <article class="project" data-project="clinique" data-name="Portail Clinique" data-ctx="SAÉ 5.02" data-color="#6fe3c8">
+      <div class="project__top"><h3>Portail Clinique</h3><span class="status status--wip">En cours</span></div>
+      <p class="meta">SAÉ 5.02 · clinique de campagne · 2026</p>
+      <p>L'intranet d'une clinique fictive : direction, administration, personnel médical, entretien et patients se connectent au même portail, et chacun ne voit que ce qui le concerne.</p>
+      <ul class="bullets">
+        <li>Le personnel s'authentifie via <strong>FreeRADIUS</strong>, avec le même identifiant que pour le Wi-Fi et les prises 802.1X : désactiver un compte coupe tous les accès d'un coup.</li>
+        <li>Cloisonnement appliqué deux fois : dans le portail et dans la base, avec un compte SQL par profil aux droits minimaux.</li>
+        <li>HTTPS, jeton anti-CSRF, CSP stricte, limitation des essais et Message-Authenticator exigé contre l'attaque BlastRADIUS.</li>
+        <li><strong>26 tests automatiques</strong> de bout en bout, du mauvais mot de passe à l'injection SQL.</li>
+      </ul>
+      <ul class="tags"><li>Flask</li><li>FreeRADIUS</li><li>MariaDB</li><li>nginx</li><li>Docker</li><li>pytest</li></ul>
+    </article>
+
+    <article class="project" data-project="nuitblanche" data-name="Opération Nuit Blanche" data-ctx="Projet CTF" data-color="#a596ff" hidden>
+      <div class="project__top"><h3>Opération Nuit Blanche</h3><span class="status status--done">Prêt à jouer</span></div>
+      <p class="meta">Projet CTF · challenge de forensics réseau · octobre 2026</p>
+      <p>Un challenge CTF que j'ai conçu : une capture réseau, un document volé, et deux flags, dont un leurre pour piéger les plus pressés.</p>
+      <ul class="bullets">
+        <li>Niveau medium : 10 à 20 minutes, 200 points, pour des étudiants de 1re et 2e année.</li>
+        <li>Capture générée par un script Python, et un solveur qui vérifie que le challenge a bien une solution.</li>
+        <li>Dossier formateur complet : énoncé, mise en place, solution pas à pas et barème.</li>
+        <li>Entraînement en parallèle sur Root-Me.</li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>Capture .pcap</li><li>Forensics</li><li>CTF</li></ul>
+    </article>
+
+    <article class="project" data-project="incident" data-name="Rapport d'incident" data-ctx="R5.12" data-color="#ff7d6e" hidden>
+      <div class="project__top"><h3>Rapport d'incident</h3><span class="status status--done">Rendu</span></div>
+      <p class="meta">R5.12 Réponse à incident · septembre 2026</p>
+      <p>Un serveur web Linux et un poste Windows compromis : retrouver ce que l'attaquant a fait, dans quel ordre, et comment le chasser.</p>
+      <ul class="bullets">
+        <li>Chronologie reconstituée depuis access.log, auth.log et Sysmon : scan, dépôt d'un webshell, compte illégitime, passage root par un binaire SUID.</li>
+        <li>Persistance repérée : clé SSH ajoutée, tâche cron vers un serveur de commande, porte dérobée en écoute sur un port caché.</li>
+        <li>Côté Windows : vol d'identifiants avec Mimikatz et élévation de privilèges avec EfsPotato.</li>
+        <li><strong>9 techniques</strong> cartographiées dans MITRE ATT&amp;CK, et une règle <strong>YARA</strong> validée sans aucun faux positif.</li>
+      </ul>
+      <ul class="tags"><li>MITRE ATT&amp;CK</li><li>YARA</li><li>Sysmon</li><li>Journaux Linux</li><li>Forensics</li></ul>
+    </article>
+
+    <article class="project" data-project="beerok" data-name="Réseau multisites Beerok" data-ctx="SAÉ 3.03" data-color="#ffc276" hidden>
+      <div class="project__top"><h3>Réseau multisites Beerok</h3><span class="status status--done">Terminé</span></div>
+      <p class="meta">SAÉ 3.03 · mars 2026 · équipe de trois</p>
+      <p>L'infrastructure d'une entreprise fictive : un siège, plusieurs magasins et un showroom, reliés par un cœur d'opérateur simulé sous GNS3.</p>
+      <ul class="bullets">
+        <li>Plan d'adressage IP et VLAN pour séparer direction, ventes, voix, Wi-Fi et gestion.</li>
+        <li>Routeurs et switchs Cisco, tunnels MPLS entre les sites.</li>
+        <li>Active Directory, DNS et DHCP en place ; RADIUS, Nextcloud et pfSense étudiés.</li>
+        <li>Répartition du travail avec un tableau Kanban.</li>
+      </ul>
+      <p class="note">Toutes les configurations n'ont pas pu être terminées. Notre retour d'expérience en tire une leçon : sur un déploiement, la coordination compte autant que la technique.</p>
+      <ul class="tags"><li>Cisco</li><li>GNS3</li><li>VLAN</li><li>MPLS</li><li>Active Directory</li><li>ESXi</li></ul>
+    </article>
+
+    <article class="project" data-project="qgchat" data-name="QG Chat" data-ctx="SAÉ 3.02" data-color="#78b4ff" hidden>
+      <div class="project__top"><h3>QG Chat</h3><span class="status status--done">Terminé</span></div>
+      <p class="meta">SAÉ 3.02 · applications communicantes · en binôme</p>
+      <p>Une messagerie mobile : une appli Android et un serveur UDP dédié en Java, qui échangent avec un protocole applicatif que nous avons conçu.</p>
+      <ul class="bullets">
+        <li>Comptes, connexion, demandes d'amis, messages privés et messages de groupe.</li>
+        <li>Protocole texte léger : le client envoie une commande, le serveur la vérifie et répond.</li>
+        <li>Démarche en quatre étapes : planification, développement, tests, présentation.</li>
+      </ul>
+      <ul class="tags"><li>Java</li><li>Android</li><li>UDP</li><li>Sockets</li></ul>
+    </article>
+
+    <article class="project" data-project="pentest" data-name="Pentesting" data-ctx="SAÉ 3.04 + TP" data-color="#ff86a8" hidden>
+      <div class="project__top"><h3>Pentesting</h3><span class="status status--done">Terminé</span></div>
+      <p class="meta">SAÉ 3.04 et TP du semestre 3</p>
+      <p>Mes premiers tests d'intrusion, sur des machines faites pour être attaquées.</p>
+      <ul class="bullets">
+        <li>Passage d'un compte à l'autre grâce à une clé SSH oubliée, puis élévation de privilèges via un script mal protégé lancé avec sudo.</li>
+        <li>Wargames Bandit et Natas, machines VulnHub et Metasploitable.</li>
+        <li>Attaques réseau en labo : homme du milieu avec Scapy, DHCP, usurpation DNS, attaques sur switch.</li>
+      </ul>
+      <ul class="tags"><li>Kali Linux</li><li>SSH</li><li>sudo</li><li>Scapy</li><li>Netcat</li></ul>
+    </article>
+  </section>
+
+  <section class="panel" data-station="perso" id="p-perso" aria-labelledby="h-perso">
+    <p class="cmd"><span class="cmd__prompt">$</span>ls ~/projets/perso</p>
+    <h2 id="h-perso">Projets perso : je construis et je lance</h2>
+    <p>Mes projets en dehors des cours. Les petits astéroïdes sont mes premières boutiques, abandonnées mais utiles.</p>
+    <div class="projlist" role="tablist" aria-label="Projets perso"></div>
+
+    <article class="project" data-project="cobalt" data-name="Cobalt" data-ctx="Appli web" data-color="#5aa9ff">
+      <div class="project__top"><h3>Cobalt</h3><span class="status status--wip">En cours</span></div>
+      <p class="meta">Appli de budget · 2026</p>
+      <p>Une appli de gestion de budget pensée pour tout le monde : revenus, dépenses, et l'ambiance d'un tableau de bord de nuit, noir et bleu clair.</p>
+      <ul class="bullets">
+        <li>Installable sur téléphone (PWA), utilisable hors connexion, synchronisée entre téléphone, tablette et PC.</li>
+        <li>Comptes sur Supabase, avec des règles en base : chaque personne ne lit et ne modifie que ses propres données.</li>
+        <li>Import des relevés de n'importe quelle banque (CSV, OFX, QIF).</li>
+      </ul>
+      <ul class="tags"><li>JavaScript</li><li>PWA</li><li>Supabase</li><li>PostgreSQL</li></ul>
+    </article>
+
+    <article class="project" data-project="bolidkit" data-name="BolidKit" data-ctx="E-commerce" data-color="#ff8a4c" hidden>
+      <div class="project__top"><h3>BolidKit</h3><span class="status status--live">En ligne</span></div>
+      <p class="meta">Boutique en ligne · micro-entreprise · depuis le 31 octobre 2026</p>
+      <p>Ma boutique d'accessoires auto : mini écran CarPlay, parfums voiture, nettoyage, Bluetooth. Le design voulu : futuriste mais pro.</p>
+      <ul class="bullets">
+        <li>Boutique Shopify en dropshipping, commandes fournisseurs via DSers.</li>
+        <li>Logo, visuels et vidéos publicitaires pour TikTok.</li>
+        <li>Troisième boutique après Le Petit Nom et Réflexe Shop : chaque essai a servi au suivant.</li>
+      </ul>
+      <p><a href="https://bolidkit.fr" target="_blank" rel="noopener">Voir bolidkit.fr</a></p>
+      <ul class="tags"><li>Shopify</li><li>Dropshipping</li><li>TikTok</li><li>Micro-entreprise</li></ul>
+    </article>
+
+    <article class="project" data-project="sylva" data-name="Site Sylvothérapie" data-ctx="Site vitrine" data-color="#7ee08a" hidden>
+      <div class="project__top"><h3>Site Sylvothérapie &amp; Hypnose</h3><span class="status status--off">Maquette</span></div>
+      <p class="meta">Site vitrine · HTML, CSS, JavaScript</p>
+      <p>Un site vitrine pour un praticien en sylvothérapie et hypnose : une page apaisante, des animations au défilement et une section de prise de rendez-vous.</p>
+      <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Animations</li></ul>
+    </article>
+  </section>
+
+  <section class="panel" data-station="contact" id="p-contact" aria-labelledby="h-contact">
+    <p class="cmd"><span class="cmd__prompt">$</span>ping jules</p>
+    <h2 id="h-contact">Envoyer un signal</h2>
+    <p class="lead">Un stage, une alternance ou un projet en réseau ou en cybersécurité à me proposer ? Écrivez-moi.</p>
+    <!-- L'adresse est assemblée par le script : les robots qui récoltent les e-mails ne la trouvent pas dans le code. -->
+    <div class="mailbox">
+      <span class="mailbox__addr" id="mail" data-u="julesminghi09" data-d="gmail.com">julesminghi09 · gmail.com</span>
+      <button class="copybtn" type="button" id="btn-copy">Copier</button>
+    </div>
+    <p><a id="mailto" href="#contact">Écrire depuis ma messagerie</a> · CV complet sur demande</p>
+    <div class="links">
+      <a class="linkchip" href="https://github.com/jujules00" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-github"/></svg>github.com/jujules00</a>
+      <a class="linkchip" href="https://github.com/jujules00/jujules00.github.io" target="_blank" rel="noopener">Le code de ce site</a>
+    </div>
+    <p class="meta">Pays de Montbéliard · BUT R&amp;T Cybersécurité · 2026</p>
+  </section>
+
+</main>
+
+<div class="mapsheet" id="mapsheet" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" id="live" aria-live="polite"></p>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   1. Données des stations (pilotent caméra, rail, étiquettes, adresse)
+   ===================================================================== */
+const STATIONS = [
+  { id: 'accueil',     label: 'Accueil',          color: '#ffc276', home: true },
+  { id: 'profil',      label: 'Profil',           color: '#ffc276', pos: [-12.2, 1.4, -4.4],  dist: 11,   elev: 0.30, az: -0.3 },
+  { id: 'parcours',    label: 'Parcours',         color: '#ffc276', pos: [-8.0, 2.4, -17.2],  dist: 15.5, elev: 0.26, az: 0.1 },
+  { id: 'stage',       label: 'Stage',            color: '#86d3ff', pos: [8.5, 1.8, -14.7],   dist: 13.5, elev: 0.24, az: -0.15 },
+  { id: 'competences', label: 'Compétences',      color: '#ff86a8', pos: [20.7, 3.8, -3.6],   dist: 12.5, elev: 0.14, az: 0.05, facing: 'out' },
+  { id: 'ecole',       label: "Projets d'école",  color: '#86d3ff', pos: [13.9, 1.2, 9.8],    dist: 18,   elev: 0.50, az: -0.1 },
+  { id: 'perso',       label: 'Projets perso',    color: '#ffc276', pos: [-6.2, 1.4, 16.9],   dist: 17,   elev: 0.46, az: 0.2 },
+  { id: 'contact',     label: 'Contact',          color: '#86d3ff', pos: [0, 12, -40],        dist: 12,   elev: 0.20, az: 0 }
+];
+/* Direction (horizontale) qui va de l'objet d'une station vers sa caméra.
+   Par défaut la caméra est côté extérieur et regarde le cœur ; « facing: 'out' » la place côté intérieur, face au ciel noir. */
+function stationOut(s) {
+  const out = s.outward ? new THREE.Vector3().fromArray(s.outward) : new THREE.Vector3(s.pos[0], 0, s.pos[2]).normalize();
+  out.applyAxisAngle(Y, s.az || 0);
+  if (s.facing === 'out') out.negate();
+  return out;
+}
+const HOME_VIEW = { pos: [0, 30, 60], target: [0, -2.5, 0] };
+
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SMALL = Math.min(window.innerWidth, window.innerHeight) < 700 || (navigator.hardwareConcurrency || 8) <= 4;
+const TAU = Math.PI * 2;
+
+/* =====================================================================
+   2. Outils
+   ===================================================================== */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function gauss(rng) { let u = 0, v = 0; while (u === 0) u = rng(); while (v === 0) v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); }
+function signedPow(rng, p) { return (rng() < 0.5 ? -1 : 1) * Math.pow(rng(), p); }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const damp = (a, b, lambda, dt) => a + (b - a) * (1 - Math.exp(-lambda * dt));
+const easeInOutCubic = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+/* =====================================================================
+   3. Briques WebGL : textures générées, matériaux de particules, halos
+   ===================================================================== */
+let THREEOK = typeof window.THREE !== 'undefined';
+let renderer, scene, camera, clock;
+const Y = THREEOK ? new THREE.Vector3(0, 1, 0) : null;
+const updaters = [];          // fonctions appelées à chaque image : (t, dt) => void
+const pointMaterials = [];    // matériaux qui ont besoin de l'échelle des points
+
+function canvasTex(size, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c); t.needsUpdate = true; return t;
+}
+let _glow;
+function glowTexture() {
+  if (_glow) return _glow;
+  _glow = canvasTex(128, (g, s) => {
+    const r = s / 2, grd = g.createRadialGradient(r, r, 0, r, r, r);
+    grd.addColorStop(0, 'rgba(255,255,255,1)');
+    grd.addColorStop(0.12, 'rgba(255,255,255,0.75)');
+    grd.addColorStop(0.35, 'rgba(255,255,255,0.18)');
+    grd.addColorStop(0.7, 'rgba(255,255,255,0.04)');
+    grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, s, s);
+  });
+  return _glow;
+}
+function cloudTexture(seed) {
+  const rng = mulberry32(seed);
+  return canvasTex(256, (g, s) => {
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 46; i++) {
+      const x = s / 2 + gauss(rng) * s * 0.15, y = s / 2 + gauss(rng) * s * 0.12;
+      const rad = s * (0.06 + rng() * 0.2), a = 0.05 + rng() * 0.09;
+      const grd = g.createRadialGradient(x, y, 0, x, y, rad);
+      grd.addColorStop(0, 'rgba(255,255,255,' + a + ')'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grd; g.fillRect(0, 0, s, s);
+    }
+    g.globalCompositeOperation = 'destination-in';
+    const m = g.createRadialGradient(s / 2, s / 2, s * 0.15, s / 2, s / 2, s / 2);
+    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = m; g.fillRect(0, 0, s, s);
+  });
+}
+function glowSprite(color, scale, opacity) {
+  const m = new THREE.SpriteMaterial({ map: glowTexture(), color: new THREE.Color(color), transparent: true, opacity: opacity == null ? 1 : opacity, blending: THREE.AdditiveBlending, depthWrite: false });
+  const s = new THREE.Sprite(m); s.scale.setScalar(scale); return s;
+}
+
+/* Matériau de points : taille en unités du monde, scintillement, fondu près de la caméra. */
+function pointsMaterial(opts) {
+  opts = opts || {};
+  const m = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 }, uScale: { value: 600 }, uTwinkle: { value: REDUCED ? 0.1 : (opts.twinkle == null ? 1 : opts.twinkle) },
+      uOpacity: { value: opts.opacity == null ? 1 : opts.opacity }, uNear: { value: opts.near == null ? 1.6 : opts.near }, uMax: { value: opts.max || 48 }
+    },
+    vertexShader: [
+      'attribute float aSize; attribute vec3 aColor; attribute float aPhase;',
+      'uniform float uTime; uniform float uScale; uniform float uTwinkle; uniform float uNear; uniform float uMax;',
+      'varying vec3 vColor; varying float vAlpha;',
+      'void main() {',
+      '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+      '  gl_Position = projectionMatrix * mv;',
+      '  float dist = max(-mv.z, 0.001);',
+      '  float size = aSize * uScale / dist;',
+      '  float tw = 1.0 - uTwinkle * 0.4 * (0.5 + 0.5 * sin(uTime * (0.5 + aPhase * 2.5) + aPhase * 40.0));',
+      '  float a = tw * smoothstep(uNear * 0.25, uNear, dist);',
+      '  if (size < 1.5) { a *= size / 1.5; size = 1.5; }',
+      '  gl_PointSize = min(size, uMax);',
+      '  vColor = aColor; vAlpha = a;',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'uniform float uOpacity; varying vec3 vColor; varying float vAlpha;',
+      'void main() {',
+      '  float d = length(gl_PointCoord - 0.5) * 2.0;',
+      '  if (d > 1.0) discard;',
+      '  float a = (exp(-d * d * 16.0) + pow(1.0 - d, 2.0) * 0.3) * vAlpha * uOpacity;',
+      '  gl_FragColor = vec4(vColor, a);',
+      '}'
+    ].join('\n'),
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  });
+  pointMaterials.push(m);
+  return m;
+}
+function pointsFrom(arrays, material) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(arrays.pos, 3));
+  geo.setAttribute('aColor', new THREE.BufferAttribute(arrays.col, 3));
+  geo.setAttribute('aSize', new THREE.BufferAttribute(arrays.size, 1));
+  geo.setAttribute('aPhase', new THREE.BufferAttribute(arrays.phase, 1));
+  const p = new THREE.Points(geo, material); p.frustumCulled = false; return p;
+}
+function makeArrays(n) { return { pos: new Float32Array(n * 3), col: new Float32Array(n * 3), size: new Float32Array(n), phase: new Float32Array(n) }; }
+
+/* =====================================================================
+   4. La galaxie : bulbe doré, quatre bras bleutés, nébuleuses roses
+   ===================================================================== */
+let galaxyPts = null;
+function buildGalaxy() {
+  const N = SMALL ? 32000 : 78000;
+  const rng = mulberry32(20261106);
+  const R = 34, R0 = 1.6, ARMS = 4, WIND = 2.45;
+  const A = makeArrays(N);
+  const cCore = new THREE.Color('#ffc983'), cMid = new THREE.Color('#fff1df'), cArm = new THREE.Color('#86c9ff'), cHII = new THREE.Color('#ff7fa8');
+  const bubbles = STATIONS.filter(s => s.pos).map(s => new THREE.Vector3(s.pos[0], s.pos[1], s.pos[2]));
+  const tmp = new THREE.Color();
+  let i = 0, guard = 0;
+  while (i < N && guard++ < N * 3) {
+    const kind = rng();
+    let x, y, z, size;
+    if (kind < 0.15) {                         // bulbe
+      const r = Math.abs(gauss(rng)) * 3.0, th = rng() * TAU, ph = Math.acos(2 * rng() - 1);
+      x = r * Math.sin(ph) * Math.cos(th); z = r * Math.sin(ph) * Math.sin(th); y = r * Math.cos(ph) * 0.5;
+      tmp.copy(cCore).lerp(cMid, rng() * 0.4).multiplyScalar(0.38 + rng() * 0.4);
+      size = 0.07 + rng() * 0.12;
+    } else if (kind < 0.88) {                  // bras spiraux
+      const t = Math.pow(rng(), 1.25), r = R0 + t * (R - R0);
+      const arm = Math.floor(rng() * ARMS);
+      const base = arm / ARMS * TAU + WIND * Math.log(r / R0);
+      const ang = base + signedPow(rng, 2.9) * (0.26 + 0.2 * t);
+      const rr = r + signedPow(rng, 2.6) * (0.7 + 1.1 * t);
+      x = rr * Math.cos(ang); z = rr * Math.sin(ang);
+      y = gauss(rng) * (0.22 + 0.9 * Math.exp(-r / 4.5)) * 0.65;
+      if (t < 0.22) tmp.copy(cCore).lerp(cMid, t / 0.22); else tmp.copy(cMid).lerp(cArm, Math.min(1, (t - 0.22) / 0.5));
+      tmp.multiplyScalar(0.5 + rng() * 0.6);
+      size = 0.05 + Math.pow(rng(), 4) * 0.3;
+      if (t > 0.14 && rng() < 0.03) { tmp.copy(cHII).multiplyScalar(0.8 + rng() * 0.5); size = 0.2 + rng() * 0.28; }
+    } else {                                   // disque diffus entre les bras
+      const r = Math.sqrt(rng()) * R * 1.08, th = rng() * TAU;
+      x = r * Math.cos(th); z = r * Math.sin(th); y = gauss(rng) * 0.3;
+      tmp.copy(cMid).lerp(cArm, clamp(r / R, 0, 1)).multiplyScalar(0.12 + rng() * 0.2);
+      size = 0.04 + rng() * 0.07;
+    }
+    // On dégage une bulle autour de chaque station pour que son objet reste lisible.
+    let blocked = false;
+    for (let b = 0; b < bubbles.length; b++) {
+      const dx = x - bubbles[b].x, dy = y - bubbles[b].y, dz = z - bubbles[b].z;
+      if (dx * dx + dy * dy + dz * dz < 9) { blocked = true; break; }
+    }
+    if (blocked) continue;
+    A.pos[i * 3] = x; A.pos[i * 3 + 1] = y; A.pos[i * 3 + 2] = z;
+    A.col[i * 3] = tmp.r; A.col[i * 3 + 1] = tmp.g; A.col[i * 3 + 2] = tmp.b;
+    A.size[i] = size; A.phase[i] = rng();
+    i++;
+  }
+  const pts = pointsFrom(A, pointsMaterial({ near: 2.2, max: 40 }));
+  pts.geometry.setDrawRange(0, i);
+  pts.userData.count = i; galaxyPts = pts;      // la qualité adaptative peut en dessiner moins
+  scene.add(pts);
+
+  // Lueur du cœur et halo diffus
+  const core = glowSprite('#ffc27a', 20, 0.75); scene.add(core);
+  const halo = glowSprite('#ffb36b', 62, 0.16); scene.add(halo);
+  const disk = glowSprite('#7fb2ff', 95, 0.07); scene.add(disk);
+
+  // Nébuleuses le long des bras
+  const nebRng = mulberry32(77);
+  const nebColors = ['#ff6f9c', '#7aa8ff', '#ff6f9c', '#9b7dff', '#5fc4ff'];
+  for (let k = 0; k < 16; k++) {
+    const t = 0.18 + nebRng() * 0.7, r = R0 + t * (R - R0);
+    const arm = k % ARMS, ang = arm / ARMS * TAU + WIND * Math.log(r / R0) + (nebRng() - 0.5) * 0.3;
+    const mat = new THREE.SpriteMaterial({ map: cloudTexture(100 + k), color: new THREE.Color(nebColors[k % nebColors.length]), transparent: true, opacity: 0.12 + nebRng() * 0.12, blending: THREE.AdditiveBlending, depthWrite: false });
+    const sp = new THREE.Sprite(mat);
+    sp.position.set(r * Math.cos(ang), (nebRng() - 0.5) * 0.8, r * Math.sin(ang));
+    sp.scale.setScalar(7 + nebRng() * 9);
+    sp.material.rotation = nebRng() * TAU;
+    scene.add(sp);
+    const baseOpacity = mat.opacity;
+    // Les nuages s'effacent quand la caméra les traverse.
+    updaters.push(() => { const d = camera.position.distanceTo(sp.position); mat.opacity = baseOpacity * clamp((d - 2) / 8, 0, 1); });
+  }
+}
+
+/* Fond d'étoiles lointaines */
+function buildStarfield() {
+  const N = SMALL ? 2600 : 5200, rng = mulberry32(4242), A = makeArrays(N);
+  const tints = [new THREE.Color('#ffffff'), new THREE.Color('#cfe4ff'), new THREE.Color('#ffe2bd'), new THREE.Color('#b9d2ff')];
+  for (let i = 0; i < N; i++) {
+    const r = 420 + rng() * 380, th = rng() * TAU, ph = Math.acos(2 * rng() - 1);
+    A.pos[i * 3] = r * Math.sin(ph) * Math.cos(th); A.pos[i * 3 + 1] = r * Math.cos(ph); A.pos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th);
+    const c = tints[Math.floor(rng() * tints.length)].clone().multiplyScalar(0.45 + rng() * 0.55);
+    A.col[i * 3] = c.r; A.col[i * 3 + 1] = c.g; A.col[i * 3 + 2] = c.b;
+    A.size[i] = 0.9 + Math.pow(rng(), 6) * 4.5; A.phase[i] = rng();
+  }
+  scene.add(pointsFrom(A, pointsMaterial({ near: 1, max: 9 })));
+}
+
+/* Étoiles filantes : de temps en temps, une traînée traverse le ciel, jamais pendant un trajet */
+function buildMeteors() {
+  if (REDUCED) return;
+  const N = 90, A = makeArrays(N);
+  for (let k = 0; k < N; k++) {                // tête brillante, queue qui s'éteint
+    const f = 1 - k / N;
+    A.size[k] = 0.6 + 3.3 * Math.pow(f, 1.6);
+    A.col[k * 3] = (0.8 + 0.2 * f) * f; A.col[k * 3 + 1] = (0.88 + 0.12 * f) * f; A.col[k * 3 + 2] = f;
+  }
+  const mat = pointsMaterial({ twinkle: 0, near: 1, max: 16, opacity: 0 });
+  const pts = pointsFrom(A, mat); pts.visible = false; scene.add(pts);
+  const arr = pts.geometry.attributes.position.array;
+  const start = new THREE.Vector3(), dir = new THREE.Vector3();
+  let t0 = -1, nextAt = 5 + Math.random() * 5, dur = 1, len = 30, run = 80;
+  updaters.push(t => {
+    if (t0 < 0) {
+      if (t < nextAt || rig.travel || reading) return;
+      // Départ : un point du haut de l'écran, loin derrière la galaxie ; direction : en biais vers le bas.
+      dir.set(Math.random() * 1.4 - 0.7, 0.2 + Math.random() * 0.55, 0.5).unproject(camera).sub(camera.position).normalize();
+      start.copy(camera.position).addScaledVector(dir, 320);
+      dir.set((Math.random() < 0.5 ? -1 : 1) * (0.7 + Math.random() * 0.3), -(0.3 + Math.random() * 0.35), 0).applyQuaternion(camera.quaternion).normalize();
+      t0 = t; dur = 0.8 + Math.random() * 0.6; len = 26 + Math.random() * 22; run = 70 + Math.random() * 50;
+      pts.visible = true;
+    }
+    const u = (t - t0) / dur;
+    if (u >= 1) { t0 = -1; pts.visible = false; nextAt = t + 6 + Math.random() * 10; return; }
+    const d = run * u;
+    for (let k = 0; k < N; k++) {
+      const along = d - Math.min(d, len * k / N);
+      arr[k * 3] = start.x + dir.x * along; arr[k * 3 + 1] = start.y + dir.y * along; arr[k * 3 + 2] = start.z + dir.z * along;
+    }
+    pts.geometry.attributes.position.needsUpdate = true;
+    mat.uniforms.uOpacity.value = Math.sin(Math.PI * u);
+  });
+}
+
+/* =====================================================================
+   5. Objets : bruit GLSL, matériaux, textures de planètes, étiquettes
+   ===================================================================== */
+const NOISE_GLSL = [
+  'vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}',
+  'vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}',
+  'vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}',
+  'vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}',
+  'float snoise(vec3 v){',
+  ' const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);',
+  ' vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);',
+  ' vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);',
+  ' vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy; i=mod289(i);',
+  ' vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));',
+  ' float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx; vec4 j=p-49.0*floor(p*ns.z*ns.z);',
+  ' vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_); vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);',
+  ' vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw); vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));',
+  ' vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;',
+  ' vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);',
+  ' vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3))); p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;',
+  ' vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;',
+  ' return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));',
+  '}'
+].join('\n');
+
+const WORLD_VS = 'varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vP;\nvoid main(){ vUv=uv; vP=position; vN=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
+
+/* Étoile animée (surface en bruit, assombrissement du bord) */
+function starMaterial(cA, cB, speed) {
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uA: { value: new THREE.Color(cA) }, uB: { value: new THREE.Color(cB) }, uSpeed: { value: speed || 1 } },
+    vertexShader: WORLD_VS,
+    fragmentShader: NOISE_GLSL + '\nuniform float uTime; uniform float uSpeed; uniform vec3 uA; uniform vec3 uB; varying vec3 vP; varying vec3 vN; varying vec3 vW; varying vec2 vUv;\n' +
+      'void main(){ float t=uTime*uSpeed; vec3 q=normalize(vP);\n' +
+      ' float n=snoise(q*2.2+vec3(0.0,t*0.12,0.0))*0.55+snoise(q*5.5-vec3(t*0.09))*0.3+snoise(q*12.0+vec3(t*0.05))*0.15;\n' +
+      ' vec3 col=mix(uA,uB,smoothstep(-0.55,0.65,n));\n' +
+      ' float mu=max(dot(normalize(vN),normalize(cameraPosition-vW)),0.0);\n' +
+      ' col*=0.5+0.7*pow(mu,0.45); gl_FragColor=vec4(col*1.2,1.0); }'
+  });
+  updaters.push((t) => { m.uniforms.uTime.value = REDUCED ? 0 : t; });
+  return m;
+}
+
+/* Matériau éclairé simple : diffus depuis une étoile + liseré d'atmosphère */
+let _white;
+function whiteTex() { if (!_white) _white = canvasTex(4, (g, s) => { g.fillStyle = '#fff'; g.fillRect(0, 0, s, s); }); return _white; }
+function shadedMaterial(opts) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uMap: { value: opts.map || whiteTex() }, uColor: { value: new THREE.Color(opts.color || '#ffffff') },
+      uRim: { value: new THREE.Color(opts.rim || '#86d3ff') }, uLight: { value: opts.light ? opts.light.clone() : new THREE.Vector3() },
+      uAmb: { value: opts.ambient == null ? 0.1 : opts.ambient }, uHi: { value: 0 }
+    },
+    vertexShader: WORLD_VS,
+    fragmentShader: 'uniform sampler2D uMap; uniform vec3 uColor; uniform vec3 uRim; uniform vec3 uLight; uniform float uAmb; uniform float uHi;\nvarying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vP;\n' +
+      'void main(){ vec3 n=normalize(vN); vec3 l=normalize(uLight-vW); vec3 v=normalize(cameraPosition-vW);\n' +
+      ' float diff=max(dot(n,l),0.0); vec3 base=uColor*texture2D(uMap,vUv).rgb;\n' +
+      ' vec3 col=base*(uAmb+1.05*diff); float rim=pow(1.0-max(dot(n,v),0.0),2.6);\n' +
+      ' col+=uRim*rim*(0.3+0.7*diff+uHi*1.2); gl_FragColor=vec4(col,1.0); }'
+  });
+}
+
+/* Textures de planètes dessinées dans un canvas (rien à télécharger) */
+function planetTexture(seed, style, colors) {
+  const rng = mulberry32(seed);
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const g = c.getContext('2d'), W = c.width, H = c.height;
+  g.fillStyle = colors[0]; g.fillRect(0, 0, W, H);
+  if (style === 'bands') {
+    for (let y = 0; y < H; y++) {
+      const v = Math.sin(y * 0.09 + Math.sin(y * 0.021) * 3) * 0.5 + 0.5;
+      g.globalAlpha = 0.35 + v * 0.5; g.fillStyle = colors[v > 0.55 ? 1 : 2]; g.fillRect(0, y, W, 1);
+    }
+    g.globalAlpha = 0.18;
+    for (let k = 0; k < 160; k++) { g.fillStyle = colors[1 + (k % 2)]; g.beginPath(); g.ellipse(rng() * W, rng() * H, 10 + rng() * 60, 1 + rng() * 4, 0, 0, TAU); g.fill(); }
+    g.globalAlpha = 0.5; g.fillStyle = colors[2];
+    g.beginPath(); g.ellipse(W * (0.2 + rng() * 0.6), H * (0.3 + rng() * 0.4), 22, 11, 0, 0, TAU); g.fill();
+  } else if (style === 'earth') {
+    for (let k = 0; k < 26; k++) {
+      const x = rng() * W, y = H * 0.15 + rng() * H * 0.7, rx = 20 + rng() * 70, ry = 10 + rng() * 34;
+      g.globalAlpha = 0.9; g.fillStyle = colors[1]; g.beginPath(); g.ellipse(x, y, rx, ry, rng() * 3, 0, TAU); g.fill();
+      g.globalAlpha = 0.6; g.fillStyle = colors[2]; g.beginPath(); g.ellipse(x + 6, y - 4, rx * 0.5, ry * 0.45, rng() * 3, 0, TAU); g.fill();
+    }
+    g.globalAlpha = 0.35; g.fillStyle = '#ffffff';
+    for (let k = 0; k < 40; k++) { g.beginPath(); g.ellipse(rng() * W, rng() * H, 18 + rng() * 50, 3 + rng() * 6, 0, 0, TAU); g.fill(); }
+  } else if (style === 'circuit') {
+    g.strokeStyle = colors[1]; g.lineWidth = 1.4;
+    for (let k = 0; k < 120; k++) {
+      let x = rng() * W, y = rng() * H; g.globalAlpha = 0.3 + rng() * 0.7; g.beginPath(); g.moveTo(x, y);
+      for (let s = 0; s < 4; s++) { if (rng() < 0.5) x += (rng() - 0.5) * 80; else y += (rng() - 0.5) * 50; g.lineTo(x, y); }
+      g.stroke(); g.fillStyle = colors[2]; g.fillRect(x - 1.5, y - 1.5, 3, 3);
+    }
+  } else { // roche
+    for (let k = 0; k < 900; k++) {
+      g.globalAlpha = 0.08 + rng() * 0.2; g.fillStyle = colors[1 + (k % 2)];
+      g.beginPath(); g.arc(rng() * W, rng() * H, 2 + rng() * 14, 0, TAU); g.fill();
+    }
+  }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+let _ring;
+function ringTexture() {
+  if (_ring) return _ring;
+  _ring = canvasTex(256, (g, s) => {
+    g.strokeStyle = 'rgba(255,255,255,0.95)'; g.lineWidth = 5; g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 8, 0, TAU); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 14; g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 12, 0, TAU); g.stroke();
+  });
+  return _ring;
+}
+function orbitLine(radius, color, opacity, segments) {
+  const n = segments || 160, pts = [];
+  for (let i = 0; i <= n; i++) { const a = i / n * TAU; pts.push(new THREE.Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius)); }
+  const geo = new THREE.BufferGeometry().setFromPoints(pts);
+  return new THREE.Line(geo, new THREE.LineBasicMaterial({ color: new THREE.Color(color), transparent: true, opacity: opacity, blending: THREE.AdditiveBlending, depthWrite: false }));
+}
+
+/* Registre des étiquettes HTML et des zones cliquables */
+const LABELS = [];   // { el, getPos, station, beacon, always }
+const PICKS = [];    // { getPos, radius, station, onClick, onHover, key }
+const labelLayer = document.getElementById('labels');
+function addLabel(text, getPos, opts) {
+  opts = opts || {};
+  const el = document.createElement(opts.beacon ? 'button' : 'div');
+  el.className = 'lbl' + (opts.cls ? ' ' + opts.cls : '');
+  el.textContent = text;
+  if (opts.beacon) { el.type = 'button'; el.tabIndex = -1; el.addEventListener('click', opts.beacon); }
+  labelLayer.appendChild(el);
+  const L = { el: el, getPos: getPos, station: opts.station || null, beaconOf: opts.beaconOf || null, dy: opts.dy || 0, visibleIf: opts.visibleIf || null, on: false };
+  LABELS.push(L);
+  return L;
+}
+function worldPosOf(obj) { const v = new THREE.Vector3(); return () => obj.getWorldPosition(v); }
+
+/* =====================================================================
+   6. Les objets de chaque station
+   ===================================================================== */
+const UI = {};                                            // rempli par la partie interface
+const HOT = { hop: -1, skill: -1, project: {} };          // éléments mis en avant
+const stationById = id => STATIONS.find(s => s.id === id);
+function stationGroup(s) {
+  const g = new THREE.Group(); g.position.fromArray(s.pos);
+  const o = stationOut(s); g.rotation.y = Math.atan2(o.x, o.z);   // l'objet se présente de face à sa caméra
+  scene.add(g); return g;
+}
+const additive = (color, opacity) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color), transparent: true, opacity: opacity, blending: THREE.AdditiveBlending, depthWrite: false });
+
+/* Profil : une étoile natale et trois lunes pour mes centres d'intérêt */
+function buildProfil(s) {
+  const g = stationGroup(s);
+  const sun = new THREE.Mesh(new THREE.SphereGeometry(1.15, 64, 48), starMaterial('#ff7426', '#ffe7a6', 1));
+  g.add(sun, glowSprite('#ffb15c', 7, 0.95), glowSprite('#ff8f45', 15, 0.22));
+  [['Pentesting', 2.1, 0.4, '#ff86a8'], ['Informatique', 2.85, 2.4, '#86d3ff'], ['Football', 3.6, 4.4, '#9ff0b4']].forEach((m, k) => {
+    const orbit = new THREE.Group(); orbit.rotation.set(0.42 - k * 0.2, 0, 0.12 * k); g.add(orbit);
+    orbit.add(orbitLine(m[1], '#ffc276', 0.2));
+    const holder = new THREE.Group(); orbit.add(holder);
+    holder.add(new THREE.Mesh(new THREE.SphereGeometry(0.1 + k * 0.015, 24, 16), new THREE.MeshBasicMaterial({ color: m[3] })), glowSprite(m[3], 0.9, 0.8));
+    const speed = 0.12 - k * 0.025;
+    updaters.push(t => { const a = m[2] + (REDUCED ? 0 : t * speed); holder.position.set(Math.cos(a) * m[1], 0, Math.sin(a) * m[1]); });
+    addLabel(m[0], worldPosOf(holder), { station: s.id, cls: 'lbl--sub', dy: -16 });
+  });
+  updaters.push((t, dt) => { sun.rotation.y += dt * 0.05; });
+}
+
+/* Parcours : une trajectoire avec un jalon par étape et une comète qui la parcourt */
+function buildParcours(s) {
+  const g = stationGroup(s);
+  const P = [[-5.6, -1.5, 1.0], [-3.7, -0.5, -0.5], [-1.8, -1.0, 0.6], [0.1, 0.0, -0.4], [1.9, 0.5, 0.6], [3.7, 1.3, -0.3], [5.5, 2.1, 0.4]].map(p => new THREE.Vector3(p[0], p[1], p[2]));
+  const curve = new THREE.CatmullRomCurve3(P);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 240, 0.028, 8, false), additive('#ffd59a', 0.9)));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 240, 0.11, 10, false), additive('#ff9f4a', 0.12)));
+  const hopEls = $$('#hops .hop');
+  const nodes = P.map((p, i) => {
+    const node = new THREE.Group(); node.position.copy(p); g.add(node);
+    const col = i === P.length - 1 ? '#86d3ff' : '#ffc276';
+    const glow = glowSprite(col, 1.3, 0.85);
+    node.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 14), new THREE.MeshBasicMaterial({ color: col })), glow);
+    const when = hopEls[i] ? hopEls[i].querySelector('.hop__when').textContent : '';
+    const lab = addLabel(when, worldPosOf(node), { station: s.id, dy: i % 2 ? 22 : -22 });
+    PICKS.push({ getPos: worldPosOf(node), radius: 0.5, station: s.id, onClick: () => UI.hotHop(i, true), onHover: () => UI.hotHop(i, false) });
+    return { glow: glow, lab: lab };
+  });
+  const head = glowSprite('#ffffff', 1.0, 1); g.add(head);
+  const TRAIL = 46, TA = makeArrays(TRAIL);
+  for (let k = 0; k < TRAIL; k++) { const f = 1 - k / TRAIL; TA.size[k] = 0.16 * f + 0.02; TA.col[k * 3] = 1; TA.col[k * 3 + 1] = 0.75 * f + 0.25; TA.col[k * 3 + 2] = 0.5 * f + 0.3; }
+  const trail = pointsFrom(TA, pointsMaterial({ twinkle: 0, near: 0.4, max: 30 })); g.add(trail);
+  const tmp = new THREE.Vector3();
+  updaters.push((t, dt) => {
+    const T = REDUCED ? 0.62 : (t * 0.075) % 1;
+    curve.getPointAt(T, head.position);
+    const arr = trail.geometry.attributes.position.array;
+    for (let k = 0; k < TRAIL; k++) { curve.getPointAt(Math.max(0, T - k * 0.004), tmp); arr[k * 3] = tmp.x; arr[k * 3 + 1] = tmp.y; arr[k * 3 + 2] = tmp.z; }
+    trail.geometry.attributes.position.needsUpdate = true;
+    nodes.forEach((n, i) => { n.glow.scale.setScalar(damp(n.glow.scale.x, HOT.hop === i ? 2.6 : 1.3, 8, dt)); n.lab.el.classList.toggle('lbl--hot', HOT.hop === i); });
+  });
+}
+
+/* Stage : l'enregistreur embarqué, le tunnel chiffré et le serveur du client */
+function buildStage(s) {
+  const g = stationGroup(s);
+  const light = new THREE.Vector3(0, 6, 0);
+  const metal = c => shadedMaterial({ color: c, rim: '#86d3ff', light: light, ambient: 0.25 });
+  const logger = new THREE.Group(); logger.position.set(-4.3, -0.7, 0.7); g.add(logger);
+  logger.add(new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.45, 0.8), metal('#4a5d80')));
+  const led = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: '#8ff0c0' })); led.position.set(0.42, 0.05, 0.41); logger.add(led);
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.9, 8), metal('#9fb0cc')); ant.position.set(-0.35, 0.67, 0); logger.add(ant);
+  const tip = glowSprite('#86d3ff', 0.6, 0.9); tip.position.set(-0.35, 1.13, 0); logger.add(tip);
+  const server = new THREE.Group(); server.position.set(4.3, -0.6, -0.6); g.add(server);
+  for (let k = 0; k < 3; k++) {
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.3, 1.0), metal('#3b4c6e')); slab.position.y = k * 0.38; server.add(slab);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.02), new THREE.MeshBasicMaterial({ color: '#86d3ff' })); strip.position.set(-0.1, k * 0.38, 0.51); server.add(strip);
+  }
+  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-4.65, 0.45, 0.7), new THREE.Vector3(-2.2, 2.3, 0.5), new THREE.Vector3(1.0, 2.6, -0.2), new THREE.Vector3(3.6, 0.9, -0.6)]);
+  const tunnelMat = new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color('#86d3ff') }, uTime: { value: 0 } }, vertexShader: WORLD_VS,
+    fragmentShader: 'uniform vec3 uColor; uniform float uTime; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying vec3 vP;\nvoid main(){ vec3 v=normalize(cameraPosition-vW); float f=pow(1.0-abs(dot(normalize(vN),v)),2.2); float bands=0.6+0.4*sin(vUv.x*70.0-uTime*3.0); gl_FragColor=vec4(uColor, f*0.6*bands+0.035); }',
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+  });
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.34, 24, false), tunnelMat));
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.022, 6, false), additive('#cfeeff', 0.8)));
+  const packets = []; for (let k = 0; k < 7; k++) { const p = glowSprite('#e9f7ff', 0.42, 1); g.add(p); packets.push(p); }
+  const rng = mulberry32(31), threats = [];
+  for (let k = 0; k < 6; k++) { const sp = glowSprite('#ff5a5a', 0.45, 0); g.add(sp); threats.push({ sp: sp, t0: rng() * 3, u: 0.12 + rng() * 0.76, dir: new THREE.Vector3(rng() - 0.5, rng() - 0.2, rng() - 0.5).normalize() }); }
+  const tmp = new THREE.Vector3();
+  updaters.push(t => {
+    tunnelMat.uniforms.uTime.value = REDUCED ? 0 : t;
+    packets.forEach((p, k) => curve.getPointAt(REDUCED ? k / 7 : (t * 0.16 + k / 7) % 1, p.position));
+    threats.forEach(th => {
+      const ph = ((t + th.t0) % 3) / 3, hit = ph > 0.86;
+      curve.getPointAt(th.u, tmp);
+      th.sp.position.copy(tmp).addScaledVector(th.dir, 2.6 * (1 - ph) + 0.36);
+      th.sp.material.opacity = REDUCED ? 0 : (hit ? (1 - ph) / 0.14 : Math.min(1, ph * 4) * 0.85);
+      th.sp.scale.setScalar(hit ? 0.45 + (ph - 0.86) * 6 : 0.45);
+    });
+    led.material.color.set(Math.floor(t * 2) % 2 ? '#8ff0c0' : '#1d4b39');
+  });
+  addLabel('Enregistreur embarqué', worldPosOf(logger), { station: s.id, dy: 34 });
+  addLabel('Serveur client', worldPosOf(server), { station: s.id, dy: 44 });
+  const top = new THREE.Object3D(); curve.getPointAt(0.42, top.position); top.position.y += 0.75; g.add(top);
+  addLabel('Réseau mobile', worldPosOf(top), { station: s.id, cls: 'lbl--sub' });
+  const mid = new THREE.Object3D(); curve.getPointAt(0.72, mid.position); mid.position.y -= 0.7; g.add(mid);
+  addLabel('AES-256 · TLS 1.3 · VPN', worldPosOf(mid), { station: s.id, cls: 'lbl--hot' });
+}
+
+/* Compétences : les cinq compétences du BUT en constellation, les outils en satellites */
+function buildCompetences(s) {
+  const g = stationGroup(s);
+  const SK = [
+    { p: [-3.4, 0.9, 0.5], c: '#86d3ff', tools: ['VLAN', 'GNS3', 'Cisco IOS', 'Nagios', 'SNMP'] },
+    { p: [-1.1, 2.3, -0.6], c: '#86d3ff', tools: ['Wi-Fi', '802.1X', 'MPLS', 'RADIUS', 'Cellulaire'] },
+    { p: [1.7, 1.3, 0.4], c: '#86d3ff', tools: ['Python', 'Java', 'Android', 'Flask', 'Shell'] },
+    { p: [3.3, -1.0, -0.3], c: '#ff86a8', tools: ['Stormshield', 'pfSense', 'HTTPS', 'CSP'] },
+    { p: [0.3, -1.9, 0.6], c: '#ff86a8', tools: ['YARA', 'ATT&CK', 'Sysmon', 'Scapy'] }
+  ];
+  const names = $$('#skills .skill__name').map(e => e.textContent);
+  const rng = mulberry32(9), satPts = [], baseRot = g.rotation.y;
+  const stars = SK.map((k, i) => {
+    const node = new THREE.Group(); node.position.fromArray(k.p); g.add(node);
+    const glow = glowSprite(k.c, 2.2, 1);
+    node.add(new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), new THREE.MeshBasicMaterial({ color: '#ffffff' })), glow, glowSprite('#ffffff', 0.9, 0.9));
+    const lab = addLabel(names[i] || '', worldPosOf(node), { station: s.id, dy: -24 });
+    k.tools.forEach((tool, j) => {
+      const a = j / k.tools.length * TAU + rng(), r = 0.85 + rng() * 0.7;
+      const sat = glowSprite(k.c, 0.42, 0.75);
+      sat.position.set(Math.cos(a) * r, (rng() - 0.5) * 0.9, Math.sin(a) * r * 0.6).add(node.position); g.add(sat);
+      satPts.push(node.position.clone(), sat.position.clone());
+      addLabel(tool, worldPosOf(sat), { station: s.id, cls: 'lbl--sub', dy: -12, visibleIf: () => HOT.skill === i });
+    });
+    PICKS.push({ getPos: worldPosOf(node), radius: 0.7, station: s.id, onClick: () => UI.hotSkill(i, true), onHover: () => UI.hotSkill(i, false) });
+    return { glow: glow, lab: lab };
+  });
+  const main = [];
+  [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [2, 4]].forEach(e => main.push(new THREE.Vector3().fromArray(SK[e[0]].p), new THREE.Vector3().fromArray(SK[e[1]].p)));
+  const lineMat = (c, o) => new THREE.LineBasicMaterial({ color: new THREE.Color(c), transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false });
+  g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(main), lineMat('#d6e9ff', 0.7)));
+  g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(satPts), lineMat('#86d3ff', 0.28)));
+  updaters.push((t, dt) => {
+    stars.forEach((st, i) => {
+      const hot = HOT.skill === i;
+      st.glow.scale.setScalar(damp(st.glow.scale.x, hot ? 3.4 : 2.2 + 0.15 * Math.sin(t * 1.3 + i), 6, dt));
+      st.lab.el.classList.toggle('lbl--hot', hot);
+    });
+    g.rotation.y = baseRot + (REDUCED ? 0 : Math.sin(t * 0.15) * 0.12);
+  });
+}
+
+/* Projets : un système planétaire, une planète par projet */
+function buildSystem(s, cfg) {
+  const g = stationGroup(s);
+  const star = new THREE.Mesh(new THREE.SphereGeometry(cfg.starR, 48, 32), starMaterial(cfg.starA, cfg.starB, 0.8));
+  g.add(star, glowSprite(cfg.glow, cfg.starR * 6, 0.9), glowSprite(cfg.glow, cfg.starR * 14, 0.18));
+  const lightW = new THREE.Vector3().fromArray(s.pos);
+  const plane = new THREE.Group(); plane.rotation.set(cfg.tilt, 0, -0.06); g.add(plane);
+  const articles = $$('[data-station="' + s.id + '"] .project');
+  HOT.project[s.id] = articles[0] ? articles[0].dataset.project : null;
+  const planets = articles.map((art, i) => {
+    const id = art.dataset.project, conf = cfg.planets[id] || {}, color = art.dataset.color;
+    const r = cfg.r0 + i * cfg.dr, size = conf.size || 0.32;
+    plane.add(orbitLine(r, color, 0.17));
+    const holder = new THREE.Group(); plane.add(holder);
+    const mat = shadedMaterial({ map: planetTexture(conf.seed || 7 + i, conf.style || 'bands', conf.colors), rim: color, light: lightW, ambient: 0.1 });
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(size, 40, 28), mat); mesh.rotation.z = 0.3; holder.add(mesh);
+    if (conf.ring) {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(size * 1.45, size * 2.3, 64), additive(color, 0.4)); ring.material.side = THREE.DoubleSide;
+      ring.rotation.x = -Math.PI / 2 + 0.45; holder.add(ring);
+    }
+    const sel = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTexture(), color: new THREE.Color(color), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    sel.scale.setScalar(size * 3.8); holder.add(sel);
+    const lab = addLabel(art.dataset.name, worldPosOf(holder), { station: s.id, dy: -(16 + size * 34), visibleIf: () => window.innerWidth > 760 || HOT.project[s.id] === id });
+    PICKS.push({ getPos: worldPosOf(holder), radius: Math.max(size * 1.7, 0.5), station: s.id, onClick: () => UI.selectProject(s.id, id, true) });
+    return { id: id, holder: holder, mesh: mesh, sel: sel, lab: lab, r: r, a0: conf.a0 != null ? conf.a0 : i * 2.2, speed: (conf.speed || 0.17) / Math.pow(r, 1.2), mat: mat };
+  });
+  (cfg.asteroids || []).forEach((a, k) => {
+    const geo = new THREE.IcosahedronGeometry(0.17, 1), pos = geo.attributes.position, rr = mulberry32(50 + k);
+    for (let v = 0; v < pos.count; v++) { const f = 0.75 + rr() * 0.45; pos.setXYZ(v, pos.getX(v) * f, pos.getY(v) * f, pos.getZ(v) * f); }
+    geo.computeVertexNormals();
+    const rock = new THREE.Mesh(geo, shadedMaterial({ map: planetTexture(60 + k, 'rock', ['#3d3a40', '#6d6875', '#9a94a3']), rim: '#8a8fa8', light: lightW, ambient: 0.12 }));
+    const holder = new THREE.Group(); holder.add(rock); plane.add(holder);
+    addLabel(a[0] + ' · archivé', worldPosOf(holder), { station: s.id, cls: 'lbl--sub', dy: -16 });
+    const sp = 0.14 / Math.pow(a[1], 1.2);
+    updaters.push((t, dt) => { const ang = a[2] + (REDUCED ? 0 : t * sp); holder.position.set(Math.cos(ang) * a[1], 0, Math.sin(ang) * a[1]); rock.rotation.x += dt * 0.5; rock.rotation.y += dt * 0.3; });
+  });
+  if (cfg.belt) {
+    const N = cfg.belt.n, B = makeArrays(N), rr = mulberry32(88);
+    for (let k = 0; k < N; k++) {
+      const ang = rr() * TAU, rad = cfg.belt.r + gauss(rr) * 0.22;
+      B.pos[k * 3] = Math.cos(ang) * rad; B.pos[k * 3 + 1] = gauss(rr) * 0.05; B.pos[k * 3 + 2] = Math.sin(ang) * rad;
+      const c = 0.35 + rr() * 0.3; B.col[k * 3] = c; B.col[k * 3 + 1] = c * 0.95; B.col[k * 3 + 2] = c * 1.05; B.size[k] = 0.025 + rr() * 0.04; B.phase[k] = rr();
+    }
+    plane.add(pointsFrom(B, pointsMaterial({ near: 0.5, max: 8, twinkle: 0.3 })));
+  }
+  updaters.push((t, dt) => {
+    star.rotation.y += dt * 0.04;
+    planets.forEach(p => {
+      const a = p.a0 + (REDUCED ? 0 : t * p.speed);
+      p.holder.position.set(Math.cos(a) * p.r, 0, Math.sin(a) * p.r);
+      p.mesh.rotation.y += dt * 0.25;
+      const on = HOT.project[s.id] === p.id;
+      p.sel.material.opacity = damp(p.sel.material.opacity, on ? 0.9 : 0, 6, dt);
+      p.sel.material.rotation += dt * 0.4;
+      p.mat.uniforms.uHi.value = damp(p.mat.uniforms.uHi.value, on ? 1 : 0, 6, dt);
+      p.lab.el.classList.toggle('lbl--hot', on);
+    });
+  });
+}
+
+/* Contact : un pulsar qui envoie un signal */
+function buildContact(s) {
+  const g = stationGroup(s);
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 24), new THREE.MeshBasicMaterial({ color: '#eef8ff' })), glowSprite('#9fdcff', 3.4, 1), glowSprite('#86d3ff', 9, 0.25));
+  const spin = new THREE.Group(); spin.rotation.z = 0.35; g.add(spin);
+  const magnetic = new THREE.Group(); magnetic.rotation.z = 0.55; spin.add(magnetic);
+  const beamMat = new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color('#a8e0ff') } }, vertexShader: WORLD_VS,
+    fragmentShader: 'uniform vec3 uColor; varying vec2 vUv; varying vec3 vN; varying vec3 vW; varying vec3 vP;\nvoid main(){ vec3 v=normalize(cameraPosition-vW); float f=0.35+0.65*abs(dot(normalize(vN),v)); gl_FragColor=vec4(uColor, pow(vUv.y,1.6)*0.5*f); }',
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+  });
+  const H = 7, cone = new THREE.ConeGeometry(0.7, H, 32, 1, true); cone.translate(0, -H / 2, 0);
+  const b2 = new THREE.Mesh(cone, beamMat); b2.rotation.z = Math.PI;
+  magnetic.add(new THREE.Mesh(cone, beamMat), b2);
+  const waves = [0, 1, 2].map(() => { const w = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTexture(), color: new THREE.Color('#86d3ff'), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); g.add(w); return w; });
+  updaters.push((t, dt) => {
+    if (!REDUCED) spin.rotation.y += dt * 1.5;
+    waves.forEach((w, k) => { const ph = REDUCED ? 0.4 : (t * 0.42 + k / 3) % 1; w.scale.setScalar(1 + ph * 9); w.material.opacity = (1 - ph) * 0.5; });
+  });
+}
+
+/* Balises : chaque station est visible et cliquable depuis le reste de la galaxie */
+function buildBeacons() {
+  STATIONS.forEach((s, i) => {
+    if (!s.pos) return;
+    const holder = new THREE.Object3D(); holder.position.fromArray(s.pos); holder.position.y += s.id === 'contact' ? 1.6 : 3.2; scene.add(holder);
+    addLabel(s.label, worldPosOf(holder), { beaconOf: s.id, beacon: () => UI.go(i), cls: 'lbl--beacon' });
+    PICKS.push({ getPos: worldPosOf(holder), radius: 1.6, beaconOf: s.id, onClick: () => UI.go(i) });
+  });
+}
+
+function buildScene() {
+  buildStarfield();
+  buildMeteors();
+  buildGalaxy();
+  buildProfil(stationById('profil'));
+  buildParcours(stationById('parcours'));
+  buildStage(stationById('stage'));
+  buildCompetences(stationById('competences'));
+  buildSystem(stationById('ecole'), {
+    starR: 0.75, starA: '#2a74ff', starB: '#d2f3ff', glow: '#7cc8ff', r0: 2.1, dr: 0.85, tilt: 0.12,
+    planets: {
+      clinique: { style: 'earth', colors: ['#0c3640', '#3ec7a8', '#a6f5e0'], size: 0.36, seed: 11 },
+      nuitblanche: { style: 'bands', colors: ['#16123a', '#6a5cff', '#c6bdff'], size: 0.3, seed: 12 },
+      incident: { style: 'rock', colors: ['#3a1310', '#ff6a55', '#ffb199'], size: 0.27, seed: 13 },
+      beerok: { style: 'bands', colors: ['#5a3608', '#ffc276', '#fff0cf'], size: 0.46, seed: 14 },
+      qgchat: { style: 'bands', colors: ['#0f2348', '#5b9dff', '#d4e6ff'], size: 0.33, seed: 15 },
+      pentest: { style: 'circuit', colors: ['#2a0c1a', '#ff86a8', '#ffd0dd'], size: 0.29, seed: 16 }
+    }
+  });
+  buildSystem(stationById('perso'), {
+    starR: 0.62, starA: '#ff7426', starB: '#ffe7a6', glow: '#ffb15c', r0: 2.3, dr: 1.25, tilt: 0.18,
+    planets: {
+      cobalt: { style: 'circuit', colors: ['#050a18', '#5aa9ff', '#d4ecff'], size: 0.42, seed: 21 },
+      bolidkit: { style: 'bands', colors: ['#3a1206', '#ff8a4c', '#ffd2b0'], size: 0.48, seed: 22, ring: true },
+      sylva: { style: 'earth', colors: ['#0b2a33', '#4fbf6a', '#c9f5c0'], size: 0.34, seed: 23 }
+    },
+    asteroids: [['Le Petit Nom', 6.0, 0.8], ['Réflexe Shop', 6.35, 3.6]],
+    belt: { r: 6.15, n: SMALL ? 260 : 520 }
+  });
+  buildContact(stationById('contact'));
+  buildBeacons();
+}
+
+/* =====================================================================
+   7. Caméra : voyage entre stations, orbite à la souris, cadrage décalé
+   ===================================================================== */
+const BASE_FOV = 55;
+const rig = {
+  index: 0, arrived: true, travel: null,
+  target: null, yaw: 0, pitch: 0, yawTo: 0, pitchTo: 0, homeAngle: -0.35,
+  offX: 0, offY: 0, warp: 0, lastInput: 0, settle: 1,
+  mx: 0, my: 0, px: 0, py: 0,   // position de la souris (-1..1) et parallaxe amortie
+  refocus: false                // le focus clavier était dans un panneau : on le rend au suivant
+};
+let warpUpdate = null;
+
+function viewFor(i) {
+  const s = STATIONS[i];
+  const portrait = camera.aspect < 1;
+  const k = portrait ? 1 + (1 / camera.aspect - 1) * 0.55 : 1;
+  if (s.home) {
+    const p = new THREE.Vector3().fromArray(HOME_VIEW.pos).multiplyScalar(portrait ? k * 0.95 : 1);
+    p.applyAxisAngle(Y, rig.homeAngle);
+    return { pos: p, target: new THREE.Vector3().fromArray(HOME_VIEW.target) };
+  }
+  const P = new THREE.Vector3().fromArray(s.pos);
+  const out = stationOut(s);
+  const d = s.dist * k;
+  const pos = P.clone().addScaledVector(out, d * Math.cos(s.elev));
+  pos.y += d * Math.sin(s.elev);
+  return { pos: pos, target: P };
+}
+
+/* Décale le cadrage pour que l'objet reste visible à côté du panneau. */
+function offsetTargets() {
+  const w = window.innerWidth, h = window.innerHeight, s = STATIONS[rig.index];
+  if (document.body.classList.contains('is-reading')) return [0, 0];
+  if (w > 760) {
+    if (s.home) return [-w * 0.17, -h * 0.03];
+    const panel = Math.min(452, w * 0.38) + 28;
+    return [(panel - 76) / 2, 0];
+  }
+  return s.home ? [0, h * 0.17] : [0, h * 0.25 - 24];
+}
+
+function buildWarp() {
+  const N = SMALL ? 80 : 160, arr = new Float32Array(N * 6), rng = mulberry32(5), seg = [];
+  for (let i = 0; i < N; i++) { const a = rng() * TAU, r = 0.9 + rng() * 3.6; seg.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, z: -2 - rng() * 30, len: 0.8 + rng() * 2.2 }); }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+  const mat = new THREE.LineBasicMaterial({ color: new THREE.Color('#bfe6ff'), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const lines = new THREE.LineSegments(geo, mat); lines.frustumCulled = false;
+  camera.add(lines); scene.add(camera);
+  return function (dt, w) {
+    mat.opacity = w * 0.5; lines.visible = w > 0.01;
+    if (!lines.visible) return;
+    seg.forEach((s, i) => {
+      s.z += dt * 70 * w; if (s.z > -1) s.z -= 30;
+      const L = s.len * (0.4 + w * 3);
+      arr[i * 6] = s.x; arr[i * 6 + 1] = s.y; arr[i * 6 + 2] = s.z;
+      arr[i * 6 + 3] = s.x; arr[i * 6 + 4] = s.y; arr[i * 6 + 5] = s.z - L;
+    });
+    geo.attributes.position.needsUpdate = true;
+  };
+}
+
+function startTravel(i, opts) {
+  opts = opts || {};
+  const to = viewFor(i);
+  const from = { pos: camera.position.clone(), target: rig.target.clone() };
+  const dist = from.pos.distanceTo(to.pos);
+  const lift = clamp(dist * 0.3, 2.5, 18);
+  const m1 = from.pos.clone().lerp(to.pos, 0.33); m1.y += lift;
+  const m2 = from.pos.clone().lerp(to.pos, 0.7); m2.y += lift * 0.75;
+  rig.travel = {
+    curve: new THREE.CatmullRomCurve3([from.pos, m1, m2, to.pos], false, 'centripetal'),
+    fromT: from.target, toT: to.target, t0: performance.now() / 1000,
+    dur: opts.dur || clamp(1.5 + dist * 0.03, 1.6, 3.2), to: i, intro: !!opts.intro, shown: !!opts.intro
+  };
+  rig.yawTo = 0; rig.pitchTo = 0; rig.yaw = 0; rig.pitch = 0; rig.settle = 0;
+}
+
+// THREEOK : si Three.js n'a pas pu se charger, le script doit quand même atteindre le mode lecture.
+const _off = THREEOK ? new THREE.Vector3() : null, _right = THREEOK ? new THREE.Vector3() : null;
+function updateRig(now, dt) {
+  const [ox, oy] = offsetTargets();
+  rig.offX = damp(rig.offX, ox, 3, dt); rig.offY = damp(rig.offY, oy, 3, dt);
+  camera.setViewOffset(window.innerWidth, window.innerHeight, rig.offX, rig.offY, window.innerWidth, window.innerHeight);
+
+  const tr = rig.travel;
+  if (tr) {
+    const u = clamp((now - tr.t0) / tr.dur, 0, 1), e = easeInOutCubic(u);
+    tr.curve.getPoint(e, camera.position);
+    rig.target.lerpVectors(tr.fromT, tr.toT, easeInOutCubic(clamp(u * 1.12, 0, 1)));
+    rig.warp = tr.intro ? 0 : Math.sin(Math.PI * u);
+    if (!tr.shown && u > 0.7) { tr.shown = true; UI.showPanel(tr.to); }
+    if (u >= 1) { rig.travel = null; rig.arrived = true; UI.arrived(tr.to); }
+  } else {
+    rig.warp = damp(rig.warp, 0, 6, dt);
+    const s = STATIONS[rig.index];
+    if (s.home && !REDUCED) rig.homeAngle += dt * 0.022;
+    if (now - rig.lastInput > 6) { rig.yawTo = damp(rig.yawTo, 0, 0.8, dt); rig.pitchTo = damp(rig.pitchTo, 0, 0.8, dt); }
+    rig.yaw = damp(rig.yaw, rig.yawTo, 5, dt); rig.pitch = damp(rig.pitch, rig.pitchTo, 5, dt);
+    rig.settle = damp(rig.settle, 1, 1.2, dt);
+    const sway = REDUCED ? 0 : rig.settle;
+    // Parallaxe : la caméra suit un peu la souris ; « settle » l'efface pendant les trajets et la ramène à l'arrivée.
+    rig.px = damp(rig.px, rig.mx, 2.2, dt); rig.py = damp(rig.py, rig.my, 2.2, dt);
+    const v = viewFor(rig.index);
+    _off.copy(v.pos).sub(v.target);
+    _off.applyAxisAngle(Y, rig.yaw + (Math.sin(now * 0.23) * 0.035 - rig.px * 0.06) * sway);
+    _right.crossVectors(_off, Y).normalize();
+    _off.applyAxisAngle(_right, rig.pitch + (Math.sin(now * 0.17) * 0.015 + rig.py * 0.03) * sway);
+    camera.position.copy(v.target).add(_off);
+    rig.target.copy(v.target);
+  }
+  camera.fov = BASE_FOV + rig.warp * 12;
+  camera.updateProjectionMatrix();
+  camera.lookAt(rig.target);
+  if (warpUpdate) warpUpdate(dt, REDUCED ? 0 : rig.warp);
+}
+
+/* =====================================================================
+   8. Étiquettes et clics dans la scène
+   ===================================================================== */
+const _v = THREEOK ? new THREE.Vector3() : null;
+function toScreen(p) {
+  _v.copy(p).project(camera);
+  if (_v.z > 1) return null;
+  return { x: (_v.x * 0.5 + 0.5) * window.innerWidth, y: (-_v.y * 0.5 + 0.5) * window.innerHeight, inView: Math.abs(_v.x) < 1.05 && Math.abs(_v.y) < 1.05 };
+}
+function updateLabels() {
+  const cur = STATIONS[rig.index].id;
+  for (let i = 0; i < LABELS.length; i++) {
+    const L = LABELS[i];
+    let want = L.station ? (L.station === cur && rig.arrived) : (L.beaconOf !== cur && !rig.travel);
+    if (want && L.visibleIf) want = L.visibleIf();
+    if (want) {
+      const p = L.getPos(), sc = toScreen(p);
+      if (!sc || !sc.inView) want = false;
+      else if (L.beaconOf && camera.position.distanceTo(p) < 7) want = false;
+      else {
+        if (L.w == null) L.w = L.el.offsetWidth;            // mesuré une fois : le texte ne change pas
+        const half = L.w / 2 + 8, x = clamp(sc.x, half, Math.max(half, window.innerWidth - half));
+        L.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (sc.y + L.dy).toFixed(1) + 'px) translate(-50%,-50%)';
+      }
+    }
+    if (want !== L.on) { L.on = want; L.el.classList.toggle('is-on', want); }
+  }
+}
+function pickAt(x, y) {
+  const cur = STATIONS[rig.index].id;
+  let best = null, bestScore = 1;
+  PICKS.forEach(p => {
+    if (p.station && (p.station !== cur || !rig.arrived)) return;
+    if (p.beaconOf && (p.beaconOf === cur || rig.travel)) return;
+    const wp = p.getPos(), dist = camera.position.distanceTo(wp), sc = toScreen(wp);
+    if (!sc) return;
+    const pxPerUnit = (window.innerHeight / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / dist;
+    const r = Math.max(18, p.radius * pxPerUnit), score = Math.hypot(sc.x - x, sc.y - y) / r;
+    if (score < bestScore) { bestScore = score; best = p; }
+  });
+  return best;
+}
+
+/* =====================================================================
+   9. Interface : rail, panneaux, projets, mode lecture, adresse
+   ===================================================================== */
+const body = document.body;
+const canvas = $('#scene');
+const panels = STATIONS.map(s => document.querySelector('.panel[data-station="' + s.id + '"]'));
+const rail = $('#rail'), mapsheet = $('#mapsheet'), live = $('#live'), toastEl = $('#toast');
+let reading = false, glReady = false;
+HOT.hopPin = -1; HOT.skillPin = -1;
+
+const stationIndexById = id => STATIONS.findIndex(s => s.id === id);
+const pad = n => String(n).padStart(2, '0');
+
+function buildNav() {
+  STATIONS.forEach((s, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'rail__item'; b.dataset.goto = s.id;
+    b.innerHTML = '<span class="rail__dot" aria-hidden="true"></span><span class="rail__label"></span>';
+    b.lastChild.textContent = s.label; rail.appendChild(b);
+    const m = document.createElement('button'); m.type = 'button'; m.className = 'mapsheet__item'; m.dataset.goto = s.id;
+    m.innerHTML = '<span></span><span></span>'; m.firstChild.textContent = pad(i + 1); m.lastChild.textContent = s.label; mapsheet.appendChild(m);
+  });
+  const close = document.createElement('button'); close.type = 'button'; close.className = 'chip-btn mapsheet__close'; close.textContent = 'Fermer';
+  close.addEventListener('click', () => toggleMap(false)); mapsheet.appendChild(close);
+  panels.forEach((p, i) => {
+    if (STATIONS[i].home) return;
+    const last = i === STATIONS.length - 1, nav = document.createElement('div'); nav.className = 'panel__nav';
+    nav.innerHTML = '<button class="navbtn" type="button" data-go="prev"><span aria-hidden="true">←</span> Précédent</button><span class="navcount"></span>' +
+      '<button class="navbtn" type="button" data-go="' + (last ? 'home' : 'next') + '">' + (last ? 'Accueil <span aria-hidden="true">↺</span>' : 'Suivant <span aria-hidden="true">→</span>') + '</button>';
+    nav.querySelector('.navcount').textContent = pad(i + 1) + ' / ' + pad(STATIONS.length);
+    p.appendChild(nav);
+  });
+}
+function buildProjectTabs() {
+  $$('.panel[data-station="ecole"], .panel[data-station="perso"]').forEach(panel => {
+    const sid = panel.dataset.station, list = $('.projlist', panel), arts = $$('.project', panel);
+    arts.forEach(art => {
+      art.id = 'proj-' + art.dataset.project; art.setAttribute('role', 'tabpanel');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'projbtn'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', art.id); b.dataset.project = art.dataset.project;
+      b.innerHTML = '<span class="projbtn__dot" aria-hidden="true"></span><span class="projbtn__name"></span><span class="projbtn__ctx"></span>';
+      b.firstChild.style.color = art.dataset.color;
+      b.children[1].textContent = art.dataset.name; b.children[2].textContent = art.dataset.ctx;
+      b.addEventListener('click', () => selectProject(sid, art.dataset.project, false));
+      list.appendChild(b);
+    });
+    if (arts[0]) selectProject(sid, arts[0].dataset.project, false);
+  });
+}
+function selectProject(sid, pid, fromScene) {
+  HOT.project[sid] = pid;
+  const panel = $('.panel[data-station="' + sid + '"]');
+  $$('.project', panel).forEach(a => { a.hidden = a.dataset.project !== pid; });
+  $$('.projbtn', panel).forEach(b => b.setAttribute('aria-selected', String(b.dataset.project === pid)));
+  if (fromScene) { const a = $('#proj-' + pid); if (a) panel.scrollTo({ top: Math.max(0, a.offsetTop - 140), behavior: REDUCED ? 'auto' : 'smooth' }); }
+}
+function paintHops() { $$('#hops .hop').forEach((el, k) => el.classList.toggle('is-hot', k === HOT.hop)); }
+function paintSkills() { $$('#skills .skill').forEach((el, k) => el.classList.toggle('is-hot', k === HOT.skill)); }
+function hotHop(i, pin) {
+  if (pin) HOT.hopPin = HOT.hopPin === i ? -1 : i;
+  HOT.hop = pin ? HOT.hopPin : i; paintHops();
+  if (pin && HOT.hop >= 0) { const el = $$('#hops .hop')[i]; if (el) el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); }
+}
+function hotSkill(i, pin) {
+  if (pin) HOT.skillPin = HOT.skillPin === i ? -1 : i;
+  HOT.skill = pin ? HOT.skillPin : i; paintSkills();
+  if (pin && HOT.skill >= 0) { const el = $$('#skills .skill')[i]; if (el) el.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' }); }
+}
+function setCurrent(i) {
+  $$('.rail__item, .mapsheet__item').forEach(b => { if (b.dataset.goto === STATIONS[i].id) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+}
+function showPanel(i) { panels.forEach((p, k) => p.classList.toggle('is-active', k === i)); if (panels[i]) panels[i].scrollTop = 0; }
+function arrived(i) {
+  live.textContent = STATIONS[i].label;
+  if (!panels[i].classList.contains('is-active')) showPanel(i);
+  // Au clavier, le bouton « Suivant » disparaît avec l'ancien panneau : on place le focus sur le titre du nouveau.
+  if (rig.refocus) { rig.refocus = false; const h = panels[i].querySelector('h1, h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+}
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('is-on'), 2400); }
+function toggleMap(open) { mapsheet.hidden = !open; $('#btn-map').setAttribute('aria-expanded', String(open)); }
+
+function go(i, opts) {
+  opts = opts || {};
+  i = clamp(i, 0, STATIONS.length - 1);
+  setCurrent(i);
+  if (reading) { rig.index = i; const el = panels[i]; if (el) el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (rig.travel ? rig.travel.to === i : rig.index === i) return;
+  rig.index = i; rig.arrived = false; rig.lastInput = performance.now() / 1000;
+  if (!opts.fromHash && decodeURIComponent(location.hash.slice(1)) !== STATIONS[i].id) location.hash = STATIONS[i].id;
+  const ae = document.activeElement;
+  rig.refocus = !!(ae && ae.closest && ae.closest('.panel'));
+  panels.forEach(p => p.classList.remove('is-active'));
+  HOT.hop = HOT.hopPin = -1; HOT.skill = HOT.skillPin = -1; paintHops(); paintSkills();
+  if (REDUCED) {
+    const flash = $('#flash'); flash.classList.add('is-on');
+    setTimeout(() => {
+      rig.travel = null; const v = viewFor(i); camera.position.copy(v.pos); rig.target.copy(v.target);
+      const o = offsetTargets(); rig.offX = o[0]; rig.offY = o[1];
+      rig.arrived = true; showPanel(i); arrived(i); flash.classList.remove('is-on');
+    }, 260);
+    return;
+  }
+  startTravel(i);
+}
+const next = () => go(rig.index + 1);
+const prev = () => go(rig.index - 1);
+
+function setReading(on) {
+  reading = on; body.classList.toggle('is-reading', on);
+  const b = $('#btn-read'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Mode voyage' : 'Mode lecture';
+  window.scrollTo(0, 0);
+  if (!on) { panels.forEach(p => { p.scrollTop = 0; }); showPanel(rig.index); }
+}
+
+function bindDom() {
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-goto], [data-go], [data-read]');
+    if (!t) return;
+    if (t.hasAttribute('data-read')) { setReading(true); return; }
+    if (t.dataset.goto) { toggleMap(false); go(stationIndexById(t.dataset.goto)); return; }
+    if (t.dataset.go === 'next') next(); else if (t.dataset.go === 'prev') prev(); else if (t.dataset.go === 'home') go(0);
+  });
+  $('#btn-read').addEventListener('click', () => setReading(!reading));
+  $('#btn-map').addEventListener('click', () => toggleMap(mapsheet.hidden));
+  const mail = $('#mail'), addr = mail.dataset.u + '@' + mail.dataset.d;
+  mail.textContent = addr; $('#mailto').href = 'mailto:' + addr;
+  $('#btn-copy').addEventListener('click', () => {
+    const el = $('#mail'), addr = el.textContent.trim();
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); toast('Adresse sélectionnée : Ctrl+C pour la copier'); };
+    try { navigator.clipboard.writeText(addr).then(() => toast('Adresse copiée'), fallback); } catch (err) { fallback(); }
+  });
+  $$('#hops .hop').forEach((el, k) => {
+    el.addEventListener('mouseenter', () => hotHop(k, false));
+    el.addEventListener('mouseleave', () => { HOT.hop = HOT.hopPin; paintHops(); });
+    el.addEventListener('click', () => hotHop(k, true));
+  });
+  $$('#skills .skill').forEach((el, k) => {
+    el.addEventListener('mouseenter', () => hotSkill(k, false));
+    el.addEventListener('mouseleave', () => { HOT.skill = HOT.skillPin; paintSkills(); });
+    el.addEventListener('click', () => hotSkill(k, true));
+  });
+  window.addEventListener('hashchange', () => { const i = stationIndexById(decodeURIComponent(location.hash.slice(1))); if (i >= 0 && glReady) go(i, { fromHash: true }); });
+}
+
+/* =====================================================================
+   10. Commandes : molette, clavier, glisser, toucher, clic
+   ===================================================================== */
+function bindInput() {
+  let lastWheelEvt = 0, lastKey = 0, drag = null, hoverPick = null;
+  window.addEventListener('wheel', e => {
+    if (reading) return;
+    const now = performance.now(), gap = now - lastWheelEvt; lastWheelEvt = now;
+    const inPanel = e.target.closest && e.target.closest('.panel');
+    if (inPanel && inPanel.scrollHeight > inPanel.clientHeight + 4) return;
+    if (rig.travel && !rig.travel.intro) return;
+    if (gap < 200 || Math.abs(e.deltaY) < 2) return;      // même geste : inertie du pavé tactile
+    if (e.deltaY > 0) next(); else prev();
+  }, { passive: true });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !mapsheet.hidden) { toggleMap(false); return; }
+    if (reading || e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key, inPanel = e.target.closest && e.target.closest('.panel');
+    const scrollable = inPanel && inPanel.scrollHeight > inPanel.clientHeight + 4;
+    if (scrollable && (k === 'ArrowDown' || k === 'ArrowUp' || k === ' ')) return;
+    if (k === ' ' && e.target.closest('button, a')) return;
+    const fwd = k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || k === ' ';
+    const back = k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp';
+    if (!fwd && !back && k !== 'Home' && k !== 'End') return;
+    e.preventDefault();
+    const now = performance.now(); if (now - lastKey < 350) return; lastKey = now;
+    if (fwd) next(); else if (back) prev(); else if (k === 'Home') go(0); else go(STATIONS.length - 1);
+  });
+
+  canvas.addEventListener('pointerdown', e => {
+    if (reading) return;
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, t0: performance.now(), moved: false, type: e.pointerType };
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* sans capture */ }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (reading) return;
+    if (drag && e.pointerId === drag.id) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y, tx = e.clientX - drag.x0, ty = e.clientY - drag.y0;
+      drag.x = e.clientX; drag.y = e.clientY;
+      if (!drag.moved && Math.hypot(tx, ty) > 6) { drag.moved = true; canvas.classList.add('is-dragging'); }
+      if (drag.moved && (drag.type !== 'touch' || Math.abs(tx) > Math.abs(ty))) {
+        rig.lastInput = performance.now() / 1000;
+        if (STATIONS[rig.index].home && !rig.travel) rig.homeAngle -= dx * 0.004;
+        else rig.yawTo = clamp(rig.yawTo - dx * 0.005, -1.1, 1.1);
+        if (drag.type !== 'touch') rig.pitchTo = clamp(rig.pitchTo + dy * 0.004, -0.5, 0.35);
+      }
+      return;
+    }
+    if (e.pointerType !== 'mouse') return;
+    if (!REDUCED) { rig.mx = e.clientX / window.innerWidth * 2 - 1; rig.my = e.clientY / window.innerHeight * 2 - 1; }
+    const p = pickAt(e.clientX, e.clientY);
+    canvas.classList.toggle('is-pointing', !!p);
+    if (p !== hoverPick) {
+      hoverPick = p;
+      if (p && p.onHover) p.onHover();
+      else { HOT.hop = HOT.hopPin; HOT.skill = HOT.skillPin; paintHops(); paintSkills(); }
+    }
+  });
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const tx = e.clientX - drag.x0, ty = e.clientY - drag.y0;
+    if (!drag.moved && performance.now() - drag.t0 < 500) { const p = pickAt(e.clientX, e.clientY); if (p) p.onClick(); }
+    else if (drag.type === 'touch' && Math.abs(ty) > 60 && Math.abs(ty) > Math.abs(tx) * 1.3) { if (ty < 0) next(); else prev(); }
+    drag = null; canvas.classList.remove('is-dragging');
+  };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('is-dragging'); });
+  canvas.addEventListener('pointerleave', () => { rig.mx = 0; rig.my = 0; });   // la souris passe sur un panneau : la vue se recentre
+}
+
+/* =====================================================================
+   11. Démarrage et boucle de rendu
+   ===================================================================== */
+function resize() {
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+}
+function initGL() {
+  if (!THREEOK) throw new Error('Three.js indisponible');
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: (window.devicePixelRatio || 1) < 1.5, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, SMALL ? 1.5 : 1.75));
+  renderer.setClearColor(0x03050c, 1);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(BASE_FOV, window.innerWidth / window.innerHeight, 0.05, 2500);
+  rig.target = new THREE.Vector3();
+  resize();
+  buildScene();
+  warpUpdate = buildWarp();
+  window.addEventListener('resize', resize);
+  // Le contexte WebGL peut être perdu (pilote, téléphone en veille) : on bascule en mode lecture.
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault(); glLost = true;
+    const note = $('#nogl'); note.textContent = "La vue 3D s'est interrompue sur cet appareil : le portfolio continue ci-dessous, en mode lecture."; note.classList.add('is-on');
+    $('#btn-read').hidden = true; setReading(true);
+  });
+  glReady = true;
+}
+
+/* Qualité adaptative : sous 40 images/s, on baisse la résolution, puis le nombre d'étoiles. */
+const perf = { n: 0, sum: 0, step: 0 };
+function adaptQuality(dt) {
+  if (perf.step > 1 || reading || frameNo < 90) return;
+  perf.sum += dt; perf.n++;
+  if (perf.n < 90) return;
+  const slow = perf.sum / perf.n > 1 / 40;
+  perf.sum = 0; perf.n = 0;
+  if (!slow) { perf.step = 2; return; }
+  if (perf.step === 0 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(1); resize(); }
+  else if (galaxyPts) { galaxyPts.geometry.setDrawRange(0, Math.floor(galaxyPts.userData.count * 0.55)); perf.step = 1; }
+  perf.step++;
+}
+
+let lastT = 0, elapsed = 0, frameNo = 0, _db = null, glLost = false;
+function frame(nowMs) {
+  requestAnimationFrame(frame);
+  const dt = lastT ? Math.min(0.05, Math.max(0, (nowMs - lastT) / 1000)) : 0.016; lastT = nowMs;
+  if (document.hidden || glLost) return;
+  elapsed += dt; frameNo++;
+  if (reading && frameNo % 3) return;
+  updateRig(nowMs / 1000, dt);
+  for (let k = 0; k < updaters.length; k++) updaters[k](elapsed, dt);
+  renderer.getDrawingBufferSize(_db);
+  const sc = _db.y / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2));
+  for (let k = 0; k < pointMaterials.length; k++) { pointMaterials[k].uniforms.uTime.value = elapsed; pointMaterials[k].uniforms.uScale.value = sc; }
+  renderer.render(scene, camera);
+  if (!reading) updateLabels();
+  adaptQuality(dt);
+  if (frameNo === 2) { canvas.classList.add('is-ready'); body.classList.add('is-loaded'); }
+}
+
+Object.assign(UI, { go: go, showPanel: showPanel, arrived: arrived, selectProject: selectProject, hotHop: hotHop, hotSkill: hotSkill });
+buildNav();
+buildProjectTabs();
+bindDom();
+try { initGL(); } catch (err) { console.warn('Vue 3D indisponible :', err); glReady = false; }
+
+if (!glReady) {
+  body.classList.add('is-loaded');
+  $('#nogl').classList.add('is-on');
+  $('#btn-read').hidden = true;
+  setCurrent(0); showPanel(0); setReading(true);
+} else {
+  bindInput();
+  _db = new THREE.Vector2();
+  const start = stationIndexById(decodeURIComponent(location.hash.slice(1)));
+  if (start > 0) {
+    rig.index = start; const v = viewFor(start); camera.position.copy(v.pos); rig.target.copy(v.target);
+    setCurrent(start); showPanel(start); rig.arrived = true;
+  } else {
+    setCurrent(0); showPanel(0);
+    const v = viewFor(0);
+    rig.target.copy(v.target);
+    if (REDUCED) camera.position.copy(v.pos);
+    else { camera.position.copy(v.pos).multiplyScalar(2.2).applyAxisAngle(Y, -0.9); camera.position.y += 30; rig.arrived = false; startTravel(0, { intro: true, dur: 4.4 }); }
+  }
+  const o = offsetTargets(); rig.offX = o[0]; rig.offY = o[1];
+  requestAnimationFrame(frame);
+}
+})();
+</script>
+</body>
+</html>

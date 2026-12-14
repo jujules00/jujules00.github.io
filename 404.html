@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal perdu · Jules Minghi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03050c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2303050c'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='9' fill='none' stroke='%2386d3ff' stroke-width='2.4' transform='rotate(-24 32 32)'/%3E%3Cpath d='M32 13l4.2 14.8L51 32l-14.8 4.2L32 51l-4.2-14.8L13 32l14.8-4.2z' fill='%23ffc276'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300&family=Hanken+Grotesk:wght@400&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  :root { color-scheme: dark; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid; place-items: center; padding: 24px; box-sizing: border-box; text-align: center;
+    background-color: #03050c; color: #e8eef8;
+    font-family: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+    /* Un petit champ d'étoiles en CSS, répété tous les 380 px */
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, .85), transparent 60%),
+      radial-gradient(1px 1px at 72% 12%, rgba(207, 228, 255, .75), transparent 60%),
+      radial-gradient(1.6px 1.6px at 38% 66%, rgba(255, 226, 189, .85), transparent 60%),
+      radial-gradient(1px 1px at 86% 54%, rgba(255, 255, 255, .6), transparent 60%),
+      radial-gradient(1px 1px at 55% 88%, rgba(185, 210, 255, .75), transparent 60%),
+      radial-gradient(1.3px 1.3px at 24% 82%, rgba(255, 255, 255, .55), transparent 60%),
+      radial-gradient(1px 1px at 92% 90%, rgba(255, 226, 189, .6), transparent 60%);
+    background-size: 380px 380px;
+  }
+  main { max-width: 34rem; }
+  .cmd { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 12.5px; letter-spacing: .04em; color: #86d3ff; margin: 0; }
+  .cmd b { color: #ffc276; font-weight: 400; margin-right: 6px; }
+  h1 { font-family: "Unbounded", "Arial Black", system-ui, sans-serif; font-weight: 300; font-size: clamp(30px, 7vw, 54px); letter-spacing: .04em; text-transform: uppercase; margin: 18px 0 10px; }
+  p { color: #95a1b8; line-height: 1.6; margin: 0; }
+  a {
+    display: inline-block; margin-top: 28px; padding: 13px 20px; border-radius: 999px;
+    border: 1px solid #ffc276; background: linear-gradient(180deg, rgba(255, 194, 118, .22), rgba(255, 194, 118, .06));
+    color: #e8eef8; text-decoration: none;
+    font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+  }
+  a:hover { box-shadow: 0 0 0 4px rgba(255, 194, 118, .12), 0 0 30px rgba(255, 194, 118, .35); }
+  a:focus-visible { outline: 2px solid #86d3ff; outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="cmd"><b>$</b>ping cette-page · 100 % des paquets perdus</p>
+  <h1>Signal perdu</h1>
+  <p>Cette page n'existe pas, ou elle a dérivé hors de la galaxie.</p>
+  <a href="/">Revenir à la galaxie →</a>
+</main>
+</body>
+</html>
