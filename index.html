@@ -311,7 +311,7 @@ body.is-reading { overflow: auto; }
   .is-reading .panel--hero { padding-left: 0; padding-right: 0; background: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .panel, .rail__dot, .rail__label, .lbl, .cta { transition: none !important; }
+  .panel, .rail__dot, .rail__label, .lbl, .cta, .loader, #scene { transition: none !important; }
   .loader::before, .panel--hero.is-active { animation: none; }
 }
 </style>
@@ -1644,6 +1644,7 @@ function initGL() {
   canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault(); glLost = true;
     const note = $('#nogl'); note.textContent = "La vue 3D s'est interrompue sur cet appareil : le portfolio continue ci-dessous, en mode lecture."; note.classList.add('is-on');
+    canvas.style.visibility = 'hidden';          // un canvas perdu s'afficherait en gris clair derrière le texte
     $('#btn-read').hidden = true; setReading(true);
   });
   glReady = true;
